@@ -1,0 +1,11 @@
+kayit_id,karar,gerekce,tarih,kaynak_belge
+GBIF:6249847605,hata,"Strymonikos Körfezi 2018-10-18 (K1 #1): ORMEF'in güncel sürümünde bu kayıt yok, doğrulayan yayın yok, o yılın öteki kayıtlarından ~200 km kuzeyde",2026-11-12,docs/analiz-kuzey-kayitlari.md §2 A ve §7 Karar 1
+GBIF:6249851257,hata,"Sığrı 2020-09-28 (K1 #19): OBIS:2b67266b-dd1f-4cc3-830e-1c2bb63c5094 (2022-09-28) kaydının yılı yanlış girilmiş kopyası; koordinat ve gün-ay aynı",2026-11-12,docs/analiz-kuzey-kayitlari.md §2 J ve §7 Karar 1
+GBIF:6249849145,konum_kaba,"Meriç ağzı açığı 2019 (K1 #2, hücre B): kayıt gerçek ve yerleşik, ama konum 0,1° hassasiyetle verilmiş balıkçılık verisi (Evangelopoulos vd. 2024)",2026-11-12,docs/analiz-kuzey-kayitlari.md §2 B ve §7 Karar 1
+GBIF:6249855363,konum_kaba,"Meriç ağzı açığı 2020 (K1 #3, hücre B): konum 0,1° hassasiyetle",2026-11-12,docs/analiz-kuzey-kayitlari.md §2 B ve §7 Karar 1
+GBIF:6249854669,konum_kaba,"Meriç ağzı açığı 2021 (K1 #4, hücre B): konum 0,1° hassasiyetle",2026-11-12,docs/analiz-kuzey-kayitlari.md §2 B ve §7 Karar 1
+GBIF:6249846785,konum_kaba,"Meriç ağzı açığı 2022 (K1 #5, hücre B): konum 0,1° hassasiyetle",2026-11-12,docs/analiz-kuzey-kayitlari.md §2 B ve §7 Karar 1
+OBIS:0c46b82b-8933-4c0f-95df-e86a008aafa1,konum_kaba,"GBIF:6249849145'in OBIS'teki eşi (hücre B, 2019)",2026-11-12,docs/analiz-kuzey-kayitlari.md §2 B ve §7 Karar 1
+OBIS:827f0731-7dcf-42ce-af46-50b37027aeb9,konum_kaba,"GBIF:6249855363'ün OBIS'teki eşi (hücre B, 2020)",2026-11-12,docs/analiz-kuzey-kayitlari.md §2 B ve §7 Karar 1
+OBIS:8693da7b-a33a-4afe-a5a6-35f8a11bed95,konum_kaba,"GBIF:6249854669'un OBIS'teki eşi (hücre B, 2021)",2026-11-12,docs/analiz-kuzey-kayitlari.md §2 B ve §7 Karar 1
+OBIS:23bd66de-37b3-44dd-8936-9cd947784481,konum_kaba,"GBIF:6249846785'in OBIS'teki eşi (hücre B, 2022)",2026-11-12,docs/analiz-kuzey-kayitlari.md §2 B ve §7 Karar 1

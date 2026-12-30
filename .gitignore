@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Aylık sıcaklık indirme önbelleği (data/raw/sst.csv ile aynı veri; 02_sicaklik.py yeniden üretir)
+data/raw/sst_aylik/
+
+# Editör ve işletim sistemi dosyaları
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# GBIF indirme zip'i (01_indir.py yeniden indirir; içeriği data/raw/gbif.csv)
+data/raw/gbif_*.zip
+
+# Yayın PDF'leri (telif yazarlarda; yalnız yerel kopya, GitHub'a gitmez)
+literatur/pdf/
+
+# graphify proje haritası (yerel; /graphify ile yeniden üretilir)
+graphify-out/
+
+# mpaeu ham dosyaları (scripts/mpaeu.py --indir yeniden indirir; depoda yalnız data/mpaeu_hucre.csv)
+data/raw/mpaeu/

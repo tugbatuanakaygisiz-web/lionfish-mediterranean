@@ -1,0 +1,13 @@
+adim,elenen,kalan
+Ham kayıt (GBIF + OBIS),0,12817
+Yokluk (absent) kaydı,0,12817
+Yılı eksik,0,12817
+"Koordinat eksik veya (0,0)",0,12817
+Çalışma alanı dışı,0,12817
+Enlem = boylam (veri girişi hatası),0,12817
+Konum belirsizliği > 10 km,639,12178
+"Karada, denize > ~10 km uzak",6,12172
+"Tekrar eden kayıt (tür tür; aynı yıl, ~500 m, uyumlu tarih)",3019,9153
+2016–2025 dışı,0,9153
+"Hiçbir deniz hücresine 0,3°'den yakın değil",0,9153
+"Kıyı hücresi dışında (ana tanım, #89)",866,8287

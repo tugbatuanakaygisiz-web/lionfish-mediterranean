@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aslan balığı Doğu Akdeniz'de</title>
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div id="harita" aria-label="Doğu Akdeniz haritası"></div>
+
+<main id="pano">
+  <header id="serit">
+    <button id="geri" type="button" aria-label="Geri" title="Geri" hidden></button>
+    <div id="basyazi"><h1 id="ad"></h1><p id="ozet"></p></div>
+    <div id="gecis" role="group" aria-label="Bölgedeki noktalar" hidden><button id="onceki" type="button" aria-label="Önceki nokta" title="Önceki nokta"></button><span id="kacinci-nokta"></span><button id="sonraki" type="button" aria-label="Sonraki nokta" title="Sonraki nokta"></button></div>
+    <button id="yan-ac" type="button" aria-controls="yan" hidden>Bilgileri göster</button>
+    <button id="tumu" type="button" hidden>Bütün harita</button>
+    <div class="ikili"><button id="koy" type="button"><img alt=""><span>Balık koy</span></button><button id="sec-ac" type="button" aria-expanded="false" aria-label="Balığı seç" title="Balığı seç"></button></div>
+    <button id="tut" type="button" aria-expanded="false" aria-controls="ic">Senaryo kur</button>
+    <div id="secim" role="group" aria-label="Balık seçenekleri" hidden></div>
+  </header>
+  <div id="ic">
+    <section id="senaryo" aria-label="Senaryo">
+      <div id="kip" role="group" aria-label="Senaryo türü"><button type="button" data-kip="uygun" aria-pressed="true">Isınma</button><button type="button" data-kip="yayil" aria-pressed="false">Yıl yıl yayılma</button></div>
+      <div id="yil-kutu" hidden>
+        <label for="yil">Yıl <b id="yil-yazi">2012</b></label>
+        <div class="oynatici"><button id="oynat" type="button">Oynat</button><input id="yil" type="range" min="2012" max="2035" step="1" value="2012"></div>
+        <div class="eksen soluk"><span>2012</span><span>2035</span></div>
+      </div>
+      <div id="isi-kutu">
+        <label for="isi"><span id="isi-ad">Deniz suyu</span> <b id="isi-yazi"></b></label>
+        <input id="isi" type="range" min="-1" max="1" step="0.25" value="0" list="isi-cizik">
+        <datalist id="isi-cizik"><option value="-1"></option><option value="-0.5"></option><option value="0"></option><option value="0.5"></option><option value="1"></option></datalist>
+        <div class="eksen soluk"><span>1 °C soğuk</span><span>bugün</span><span>1 °C sıcak</span></div>
+      </div>
+      <div><div id="isi-sonuc" aria-live="polite"></div>
+        <label id="renk-kutu" hidden><input id="renk" type="checkbox" checked> Kıyıları haritada renklendir</label></div>
+    </section>
+  </div>
+</main>
+
+<aside id="yan" hidden aria-labelledby="yan-baslik">
+  <div id="yan-tut" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Ekranın genişliği" title="Genişletmek için sağa sola çekin"></div>
+  <header><b id="yan-baslik"></b><button id="yan-kapat" type="button">Gizle</button></header>
+  <div id="yan-ic">
+    <div id="govde">
+    <div id="foto">
+      <div class="cerceve"><img id="resim" alt=""><canvas id="canli" aria-hidden="true" hidden></canvas><strong id="temsili" hidden>TEMSİLİ</strong></div>
+      <div id="foto-yazi">
+        <div id="gez"><button id="once" type="button" aria-label="Önceki fotoğraf">‹</button><span id="kacinci"></span><button id="sonra" type="button" aria-label="Sonraki fotoğraf">›</button></div>
+        <p id="ne-zaman"></p>
+        <p id="kunye" class="soluk"></p>
+      </div>
+    </div>
+    <label id="ayar" class="boy" hidden>Çerçeve <input id="bolge-en" type="range" min="4" max="60" step="1"> <span id="bolge-km"></span></label>
+    <div id="icerik"></div>
+    </div>
+  </div>
+</aside>
+<p id="uyari" hidden role="status"></p>
+
+<script src="lib/maplibre-gl.js"></script>
+<script src="veri.js"></script>
+<script src="canli.js"></script>
+<script src="dil.js"></script>
+<script src="uygulama.js"></script>
+</body>
+</html>

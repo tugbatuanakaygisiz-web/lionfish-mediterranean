@@ -1,0 +1,660 @@
+{
+  "degiskenler": [
+    "kis_min",
+    "agustos_ort",
+    "log_sig_nokta_50m"
+  ],
+  "tekrar": 200,
+  "tohum": 0,
+  "marmarali": {
+    "kiyi_hucre": 351,
+    "kiyi_var": 172,
+    "ana_hucre": 255,
+    "ana_var": 172,
+    "arka_plan_nokta": 10000,
+    "ana_ana": {
+      "maxent": {
+        "auc": {
+          "ortanca": 0.582,
+          "aralik95": [
+            0.47,
+            0.674
+          ]
+        },
+        "tss": {
+          "ortanca": 0.215,
+          "aralik95": [
+            0.067,
+            0.34
+          ]
+        },
+        "tekrar": 200
+      },
+      "rastgele_orman": {
+        "auc": {
+          "ortanca": 0.733,
+          "aralik95": [
+            0.663,
+            0.782
+          ]
+        },
+        "tss": {
+          "ortanca": 0.322,
+          "aralik95": [
+            0.177,
+            0.426
+          ]
+        },
+        "tekrar": 200
+      },
+      "lojistik": {
+        "auc": {
+          "ortanca": 0.691,
+          "aralik95": [
+            0.586,
+            0.759
+          ]
+        },
+        "tss": {
+          "ortanca": 0.304,
+          "aralik95": [
+            0.155,
+            0.432
+          ]
+        },
+        "tekrar": 200
+      }
+    },
+    "eski_kendi": {
+      "maxent": {
+        "auc": {
+          "ortanca": 0.733,
+          "aralik95": [
+            0.674,
+            0.776
+          ]
+        },
+        "tss": {
+          "ortanca": 0.299,
+          "aralik95": [
+            0.176,
+            0.394
+          ]
+        },
+        "tekrar": 200
+      },
+      "rastgele_orman": {
+        "auc": {
+          "ortanca": 0.729,
+          "aralik95": [
+            0.66,
+            0.782
+          ]
+        },
+        "tss": {
+          "ortanca": 0.318,
+          "aralik95": [
+            0.208,
+            0.426
+          ]
+        },
+        "tekrar": 200
+      },
+      "lojistik": {
+        "auc": {
+          "ortanca": 0.677,
+          "aralik95": [
+            0.623,
+            0.736
+          ]
+        },
+        "tss": {
+          "ortanca": 0.26,
+          "aralik95": [
+            0.148,
+            0.348
+          ]
+        },
+        "tekrar": 200
+      }
+    },
+    "eski_ana": {
+      "maxent": {
+        "auc": {
+          "ortanca": 0.727,
+          "aralik95": [
+            0.666,
+            0.789
+          ]
+        },
+        "tss": {
+          "ortanca": 0.243,
+          "aralik95": [
+            0.12,
+            0.358
+          ]
+        },
+        "tekrar": 200
+      },
+      "rastgele_orman": {
+        "auc": {
+          "ortanca": 0.723,
+          "aralik95": [
+            0.64,
+            0.778
+          ]
+        },
+        "tss": {
+          "ortanca": 0.317,
+          "aralik95": [
+            0.171,
+            0.431
+          ]
+        },
+        "tekrar": 200
+      },
+      "lojistik": {
+        "auc": {
+          "ortanca": 0.7,
+          "aralik95": [
+            0.607,
+            0.761
+          ]
+        },
+        "tss": {
+          "ortanca": 0.291,
+          "aralik95": [
+            0.147,
+            0.405
+          ]
+        },
+        "tekrar": 200
+      }
+    }
+  },
+  "marmarasiz": {
+    "kiyi_hucre": 331,
+    "kiyi_var": 172,
+    "ana_hucre": 251,
+    "ana_var": 172,
+    "arka_plan_nokta": 9952,
+    "ana_ana": {
+      "maxent": {
+        "auc": {
+          "ortanca": 0.544,
+          "aralik95": [
+            0.422,
+            0.621
+          ]
+        },
+        "tss": {
+          "ortanca": 0.129,
+          "aralik95": [
+            -0.001,
+            0.238
+          ]
+        },
+        "tekrar": 200
+      },
+      "rastgele_orman": {
+        "auc": {
+          "ortanca": 0.71,
+          "aralik95": [
+            0.615,
+            0.768
+          ]
+        },
+        "tss": {
+          "ortanca": 0.281,
+          "aralik95": [
+            0.122,
+            0.395
+          ]
+        },
+        "tekrar": 200
+      },
+      "lojistik": {
+        "auc": {
+          "ortanca": 0.665,
+          "aralik95": [
+            0.564,
+            0.747
+          ]
+        },
+        "tss": {
+          "ortanca": 0.255,
+          "aralik95": [
+            0.112,
+            0.378
+          ]
+        },
+        "tekrar": 200
+      }
+    },
+    "eski_kendi": {
+      "maxent": {
+        "auc": {
+          "ortanca": 0.697,
+          "aralik95": [
+            0.629,
+            0.746
+          ]
+        },
+        "tss": {
+          "ortanca": 0.244,
+          "aralik95": [
+            0.113,
+            0.345
+          ]
+        },
+        "tekrar": 200
+      },
+      "rastgele_orman": {
+        "auc": {
+          "ortanca": 0.699,
+          "aralik95": [
+            0.622,
+            0.746
+          ]
+        },
+        "tss": {
+          "ortanca": 0.282,
+          "aralik95": [
+            0.142,
+            0.371
+          ]
+        },
+        "tekrar": 200
+      },
+      "lojistik": {
+        "auc": {
+          "ortanca": 0.641,
+          "aralik95": [
+            0.571,
+            0.703
+          ]
+        },
+        "tss": {
+          "ortanca": 0.192,
+          "aralik95": [
+            0.077,
+            0.288
+          ]
+        },
+        "tekrar": 200
+      }
+    },
+    "eski_ana": {
+      "maxent": {
+        "auc": {
+          "ortanca": 0.703,
+          "aralik95": [
+            0.636,
+            0.764
+          ]
+        },
+        "tss": {
+          "ortanca": 0.203,
+          "aralik95": [
+            0.072,
+            0.324
+          ]
+        },
+        "tekrar": 200
+      },
+      "rastgele_orman": {
+        "auc": {
+          "ortanca": 0.697,
+          "aralik95": [
+            0.616,
+            0.751
+          ]
+        },
+        "tss": {
+          "ortanca": 0.266,
+          "aralik95": [
+            0.117,
+            0.381
+          ]
+        },
+        "tekrar": 200
+      },
+      "lojistik": {
+        "auc": {
+          "ortanca": 0.676,
+          "aralik95": [
+            0.57,
+            0.752
+          ]
+        },
+        "tss": {
+          "ortanca": 0.244,
+          "aralik95": [
+            0.091,
+            0.368
+          ]
+        },
+        "tekrar": 200
+      }
+    }
+  },
+  "h5": {
+    "en_iyi_model": "rastgele_orman",
+    "auc_ortanca": 0.733,
+    "esik": 0.75,
+    "tuttu": false
+  },
+  "duyarlilik": {
+    "aciklama": {
+      "maxent_bg_hucre": "MaxEnt eşdeğeri; var hücre başına bir, arka plan hedef-grup hücresi başına bir (duyarlılık A)",
+      "maxent_var_kayit": "MaxEnt eşdeğeri; var kayıt başına, arka plan 10.000 nokta (duyarlılık A; ikinci denemenin MaxEnt'i)",
+      "yalniz_caba": "Yalnız gözlem çabası: log(1 + hedef-grup kaydı) ile lojistik (duyarlılık B)"
+    },
+    "marmarali": {
+      "maxent_bg_hucre": {
+        "auc": {
+          "ortanca": 0.737,
+          "aralik95": [
+            0.655,
+            0.79
+          ]
+        },
+        "tss": {
+          "ortanca": 0.315,
+          "aralik95": [
+            0.192,
+            0.429
+          ]
+        },
+        "tekrar": 200
+      },
+      "maxent_var_kayit": {
+        "auc": {
+          "ortanca": 0.674,
+          "aralik95": [
+            0.561,
+            0.748
+          ]
+        },
+        "tss": {
+          "ortanca": 0.31,
+          "aralik95": [
+            0.179,
+            0.442
+          ]
+        },
+        "tekrar": 200
+      },
+      "yalniz_caba": {
+        "auc": {
+          "ortanca": 0.718,
+          "aralik95": [
+            0.67,
+            0.758
+          ]
+        },
+        "tss": {
+          "ortanca": 0.391,
+          "aralik95": [
+            0.312,
+            0.457
+          ]
+        },
+        "tekrar": 200
+      }
+    },
+    "marmarasiz": {
+      "yalniz_caba": {
+        "auc": {
+          "ortanca": 0.719,
+          "aralik95": [
+            0.656,
+            0.758
+          ]
+        },
+        "tss": {
+          "ortanca": 0.403,
+          "aralik95": [
+            0.32,
+            0.473
+          ]
+        },
+        "tekrar": 200
+      }
+    }
+  },
+  "ikinci_deneme": {
+    "adaylar": [
+      "kis_min",
+      "agustos_ort",
+      "log_sig_nokta_50m",
+      "tuzluluk",
+      "log_klorofil"
+    ],
+    "degiskenler": [
+      "kis_min",
+      "agustos_ort",
+      "log_sig_nokta_50m",
+      "tuzluluk",
+      "log_klorofil"
+    ],
+    "korelasyon_spearman": {
+      "kis_min": {
+        "kis_min": 1.0,
+        "agustos_ort": 0.677,
+        "log_sig_nokta_50m": -0.03,
+        "tuzluluk": 0.679,
+        "log_klorofil": -0.497
+      },
+      "agustos_ort": {
+        "kis_min": 0.677,
+        "agustos_ort": 1.0,
+        "log_sig_nokta_50m": 0.25,
+        "tuzluluk": 0.232,
+        "log_klorofil": -0.052
+      },
+      "log_sig_nokta_50m": {
+        "kis_min": -0.03,
+        "agustos_ort": 0.25,
+        "log_sig_nokta_50m": 1.0,
+        "tuzluluk": -0.187,
+        "log_klorofil": 0.517
+      },
+      "tuzluluk": {
+        "kis_min": 0.679,
+        "agustos_ort": 0.232,
+        "log_sig_nokta_50m": -0.187,
+        "tuzluluk": 1.0,
+        "log_klorofil": -0.348
+      },
+      "log_klorofil": {
+        "kis_min": -0.497,
+        "agustos_ort": -0.052,
+        "log_sig_nokta_50m": 0.517,
+        "tuzluluk": -0.348,
+        "log_klorofil": 1.0
+      }
+    },
+    "marmarali": {
+      "maxent": {
+        "auc": {
+          "ortanca": 0.61,
+          "aralik95": [
+            0.482,
+            0.688
+          ]
+        },
+        "tss": {
+          "ortanca": 0.285,
+          "aralik95": [
+            0.122,
+            0.406
+          ]
+        },
+        "tekrar": 200
+      },
+      "rastgele_orman": {
+        "auc": {
+          "ortanca": 0.762,
+          "aralik95": [
+            0.701,
+            0.81
+          ]
+        },
+        "tss": {
+          "ortanca": 0.39,
+          "aralik95": [
+            0.235,
+            0.518
+          ]
+        },
+        "tekrar": 200
+      },
+      "lojistik": {
+        "auc": {
+          "ortanca": 0.732,
+          "aralik95": [
+            0.65,
+            0.787
+          ]
+        },
+        "tss": {
+          "ortanca": 0.341,
+          "aralik95": [
+            0.199,
+            0.454
+          ]
+        },
+        "tekrar": 200
+      }
+    },
+    "marmarasiz": {
+      "maxent": {
+        "auc": {
+          "ortanca": 0.629,
+          "aralik95": [
+            0.509,
+            0.713
+          ]
+        },
+        "tss": {
+          "ortanca": 0.309,
+          "aralik95": [
+            0.137,
+            0.442
+          ]
+        },
+        "tekrar": 200
+      },
+      "rastgele_orman": {
+        "auc": {
+          "ortanca": 0.742,
+          "aralik95": [
+            0.645,
+            0.788
+          ]
+        },
+        "tss": {
+          "ortanca": 0.35,
+          "aralik95": [
+            0.177,
+            0.474
+          ]
+        },
+        "tekrar": 200
+      },
+      "lojistik": {
+        "auc": {
+          "ortanca": 0.721,
+          "aralik95": [
+            0.602,
+            0.784
+          ]
+        },
+        "tss": {
+          "ortanca": 0.306,
+          "aralik95": [
+            0.151,
+            0.43
+          ]
+        },
+        "tekrar": 200
+      }
+    },
+    "fark_ikinci_eksi_ilk": {
+      "marmarali": {
+        "maxent": {
+          "ortanca": 0.025,
+          "aralik95": [
+            -0.108,
+            0.127
+          ],
+          "ikinci_daha_iyi_pay": 0.7,
+          "tekrar": 200
+        },
+        "rastgele_orman": {
+          "ortanca": 0.029,
+          "aralik95": [
+            -0.016,
+            0.071
+          ],
+          "ikinci_daha_iyi_pay": 0.915,
+          "tekrar": 200
+        },
+        "lojistik": {
+          "ortanca": 0.038,
+          "aralik95": [
+            0.001,
+            0.087
+          ],
+          "ikinci_daha_iyi_pay": 0.975,
+          "tekrar": 200
+        },
+        "maxent_a2_karsi": {
+          "ortanca": -0.06,
+          "aralik95": [
+            -0.166,
+            0.015
+          ],
+          "ikinci_daha_iyi_pay": 0.06,
+          "tekrar": 200
+        }
+      },
+      "marmarasiz": {
+        "maxent": {
+          "ortanca": 0.087,
+          "aralik95": [
+            -0.013,
+            0.192
+          ],
+          "ikinci_daha_iyi_pay": 0.955,
+          "tekrar": 200
+        },
+        "rastgele_orman": {
+          "ortanca": 0.029,
+          "aralik95": [
+            -0.018,
+            0.079
+          ],
+          "ikinci_daha_iyi_pay": 0.875,
+          "tekrar": 200
+        },
+        "lojistik": {
+          "ortanca": 0.044,
+          "aralik95": [
+            0.01,
+            0.101
+          ],
+          "ikinci_daha_iyi_pay": 0.995,
+          "tekrar": 200
+        }
+      }
+    },
+    "h5": {
+      "en_iyi_model": "rastgele_orman",
+      "auc_ortanca": 0.762,
+      "esik": 0.75,
+      "tuttu": true
+    }
+  }
+}

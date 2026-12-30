@@ -1,0 +1,193 @@
+{
+ "tasarim": "docs/analiz-mpaeu.md (commit f11f012)",
+ "mpaeu": {
+  "taxonid": 218077,
+  "model_tarihi": "2025-06-16",
+  "obissdm": "1.2.0",
+  "katman": "ensemble, current, 1. bant",
+  "maske": "fit_region_max_depth",
+  "esik_max_spec_sens": 0.6399,
+  "esik_p10": 0.695,
+  "degiskenler": [
+   "thetao_max",
+   "thetao_range",
+   "bathymetry_mean",
+   "sws_max",
+   "so_min",
+   "o2_min",
+   "rugosity"
+  ],
+  "derinlik_katmani": "depthmean",
+  "nokta": 358,
+  "blok_derece": 8.9099,
+  "degisken_onemi": {
+   "thetao_max": 0.542,
+   "bathymetry_mean": 0.247,
+   "rugosity": 0.167,
+   "so_min": 0.065,
+   "thetao_range": 0.036,
+   "o2_min": 0.018,
+   "sws_max": 0.013
+  },
+  "dosyalar": {
+   "tahmin": {
+    "yol": "predictions/taxonid=218077_model=mpaeu_method=ensemble_scen=current_cog.tif",
+    "sha256": "61cd46424dce05c1b8cddcef77bf7edaeb9cfc70445350be50fbd4592f2065ce"
+   },
+   "maske": {
+    "yol": "predictions/taxonid=218077_model=mpaeu_what=mask_cog.tif",
+    "sha256": "3069a800bbe07719cac73688ec1bd90842d4d10ec59ab6393c0478f1b9cf7058"
+   },
+   "esikler": {
+    "yol": "metrics/taxonid=218077_model=mpaeu_what=thresholds.parquet",
+    "sha256": "d26150b9548104098bd22a6cdcaaa599bf639c68fe1491144226ba79d43c0c30"
+   },
+   "log": {
+    "yol": "taxonid=218077_model=mpaeu_what=log.json",
+    "sha256": "a046b28627733a49714ef9f1571c513e95817d9e6fa3b45664cef601616d0c43"
+   },
+   "onem": {
+    "yol": "metrics/taxonid=218077_model=mpaeu_method=ensemble_what=varimportance.parquet",
+    "sha256": "d797c91eda9adf15ce37d69df0f2065ab787514909e3d048af3b4cfd0cfcc745"
+   },
+   "cv": {
+    "yol": "metrics/taxonid=218077_model=mpaeu_method=ensemble_what=cvmetrics.parquet",
+    "sha256": "539a1d32e03f0679ae5aefa5e7cebe515721dab5cf1e6e2286e77de9309a8851"
+   }
+  }
+ },
+ "hucre": {
+  "kiyi": 351,
+  "karsilastirilabilen": 325,
+  "karsilastirilamaz": 26,
+  "gecerli_piksel_ortanca": 21.0
+ },
+ "ana": {
+  "n": 325,
+  "ikisi": 144,
+  "yalniz_biz": 54,
+  "yalniz_mpaeu": 63,
+  "hicbiri": 64,
+  "biz_uygun": 198,
+  "mpaeu_uygun": 207,
+  "biz_oran": 0.6092,
+  "mpaeu_oran": 0.6369,
+  "jaccard": 0.5517,
+  "jaccard_sans": 0.4522,
+  "kappa": 0.2342,
+  "uyum": 0.64,
+  "okuma": "kısmen uyuşuyor"
+ },
+ "spearman": {
+  "rho": 0.3456,
+  "n": 325
+ },
+ "duyarlilik": {
+  "A_maskesiz": {
+   "n": 325,
+   "ikisi": 144,
+   "yalniz_biz": 54,
+   "yalniz_mpaeu": 63,
+   "hicbiri": 64,
+   "biz_uygun": 198,
+   "mpaeu_uygun": 207,
+   "biz_oran": 0.6092,
+   "mpaeu_oran": 0.6369,
+   "jaccard": 0.5517,
+   "jaccard_sans": 0.4522,
+   "kappa": 0.2342,
+   "uyum": 0.64,
+   "okuma": "kısmen uyuşuyor"
+  },
+  "B_gevsek": {
+   "n": 325,
+   "ikisi": 190,
+   "yalniz_biz": 8,
+   "yalniz_mpaeu": 117,
+   "hicbiri": 10,
+   "biz_uygun": 198,
+   "mpaeu_uygun": 307,
+   "biz_oran": 0.6092,
+   "mpaeu_oran": 0.9446,
+   "jaccard": 0.6032,
+   "jaccard_sans": 0.5882,
+   "kappa": 0.0453,
+   "uyum": 0.6154,
+   "okuma": "uç oran: κ ve J bilgi taşımaz; C duyarlılığı ve Spearman ile okunur"
+  },
+  "C_ayni_sayida": {
+   "n": 325,
+   "ikisi": 138,
+   "yalniz_biz": 60,
+   "yalniz_mpaeu": 60,
+   "hicbiri": 67,
+   "biz_uygun": 198,
+   "mpaeu_uygun": 198,
+   "biz_oran": 0.6092,
+   "mpaeu_oran": 0.6092,
+   "jaccard": 0.5349,
+   "jaccard_sans": 0.4381,
+   "kappa": 0.2245,
+   "uyum": 0.6308,
+   "okuma": "kısmen uyuşuyor"
+  },
+  "D_p10": {
+   "n": 325,
+   "ikisi": 128,
+   "yalniz_biz": 70,
+   "yalniz_mpaeu": 51,
+   "hicbiri": 76,
+   "biz_uygun": 198,
+   "mpaeu_uygun": 179,
+   "biz_oran": 0.6092,
+   "mpaeu_oran": 0.5508,
+   "jaccard": 0.5141,
+   "jaccard_sans": 0.407,
+   "kappa": 0.2385,
+   "uyum": 0.6277,
+   "okuma": "kısmen uyuşuyor"
+  }
+ },
+ "betimleme": {
+  "turkiye": {
+   "hucre": 68,
+   "ikisi": 39,
+   "yalniz_biz": 6,
+   "yalniz_mpaeu": 15,
+   "hicbiri": 8
+  },
+  "turkiye_disi": {
+   "hucre": 257,
+   "ikisi": 105,
+   "yalniz_biz": 48,
+   "yalniz_mpaeu": 48,
+   "hicbiri": 56
+  },
+  "marmara": {
+   "hucre": 2,
+   "ikisi": 0,
+   "yalniz_biz": 0,
+   "yalniz_mpaeu": 0,
+   "hicbiri": 2
+  },
+  "kuzey_39": {
+   "hucre": 62,
+   "ikisi": 0,
+   "yalniz_biz": 2,
+   "yalniz_mpaeu": 23,
+   "hicbiri": 37
+  },
+  "guney_39": {
+   "hucre": 263,
+   "ikisi": 144,
+   "yalniz_biz": 52,
+   "yalniz_mpaeu": 40,
+   "hicbiri": 27
+  },
+  "kayitli_hucre": {
+   "hucre": 171,
+   "mpaeu_uygun": 133,
+   "biz_uygun": 135
+  }
+ }
+}

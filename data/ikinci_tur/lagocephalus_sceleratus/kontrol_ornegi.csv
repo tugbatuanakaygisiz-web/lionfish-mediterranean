@@ -1,0 +1,31 @@
+durum,neden,kayit_id,tur,kaynak,veri_seti,lat,lon,tarih,yil,kayit_turu,belirsizlik_m,kara_hucresinde,bolge
+temiz,,OBIS:76e086dd-9978-40dd-b5de-2090f2bd1cbf,Lagocephalus sceleratus,OBIS,e054ac7c-f865-4969-a38d-81f732b58565,36.529,31.996,2016-01,2016,HUMAN_OBSERVATION,,False,Türkiye güney
+temiz,,GBIF:5195135696,Lagocephalus sceleratus,GBIF,d19b9fd8-f411-40aa-966a-481fc8cd0453,34.93086,24.80191,2017,2017,HUMAN_OBSERVATION,,False,Girit
+temiz,,GBIF:5195132862,Lagocephalus sceleratus,GBIF,d19b9fd8-f411-40aa-966a-481fc8cd0453,36.03379,27.75785,2017,2017,HUMAN_OBSERVATION,,True,Türkiye batı / Doğu Ege adaları
+temiz,,OBIS:9a8cf307-1e53-474f-9f29-4d89dfd0443b,Lagocephalus sceleratus,OBIS,e054ac7c-f865-4969-a38d-81f732b58565,32.05274328,34.69192518,2017-08-28,2017,HUMAN_OBSERVATION,,False,İsrail / Gazze
+temiz,,OBIS:23257bda-c5f1-42c9-b54f-79d525b36a14,Lagocephalus sceleratus,OBIS,e054ac7c-f865-4969-a38d-81f732b58565,37.28224,26.77204,2018,2018,HUMAN_OBSERVATION,,False,Türkiye batı / Doğu Ege adaları
+temiz,,OBIS:b47f564e-3758-475e-9533-bd611a187cdc,Lagocephalus sceleratus,OBIS,e054ac7c-f865-4969-a38d-81f732b58565,35.363225,33.565973,2018-07-14,2018,HUMAN_OBSERVATION,,False,Kıbrıs
+temiz,,OBIS:ddbad536-44d6-4f9a-af68-8edc857f1b67,Lagocephalus sceleratus,OBIS,e054ac7c-f865-4969-a38d-81f732b58565,31.94924328,34.64670518,2019-09-12,2019,HUMAN_OBSERVATION,,False,İsrail / Gazze
+temiz,,GBIF:2988425814,Lagocephalus sceleratus,GBIF,50c9509d-22c7-4a22-a47d-8c48425ef4a7,36.934357,27.14497,2019-09-20,2019,HUMAN_OBSERVATION,122.0,False,Türkiye batı / Doğu Ege adaları
+temiz,,OBIS:e2073a5b-f873-4d72-ae2d-add4edcd15a7,Lagocephalus sceleratus,OBIS,e054ac7c-f865-4969-a38d-81f732b58565,38.848632,23.048152,2020,2020,HUMAN_OBSERVATION,,False,"Yunanistan (Ege, Kiklad, Mora)"
+temiz,,OBIS:ddf61239-d259-4ec3-9a7e-1e397afd480c,Lagocephalus sceleratus,OBIS,e054ac7c-f865-4969-a38d-81f732b58565,31.76474328,34.50838518,2020-01-14,2020,HUMAN_OBSERVATION,,False,İsrail / Gazze
+temiz,,OBIS:a42e08af-c958-4429-ad64-4034a3cc83f4,Lagocephalus sceleratus,OBIS,e054ac7c-f865-4969-a38d-81f732b58565,34.678964,33.056584,2020-05-05,2020,HUMAN_OBSERVATION,,False,Kıbrıs
+temiz,,GBIF:2626098867,Lagocephalus sceleratus,GBIF,50c9509d-22c7-4a22-a47d-8c48425ef4a7,32.92002,35.077254,2020-05-13,2020,HUMAN_OBSERVATION,4.0,False,İsrail / Gazze
+temiz,,OBIS:cbd4334d-3292-4929-9710-bc6946158a76,Lagocephalus sceleratus,OBIS,e054ac7c-f865-4969-a38d-81f732b58565,37.105355,25.367681,2020-07-15,2020,HUMAN_OBSERVATION,,False,"Yunanistan (Ege, Kiklad, Mora)"
+temiz,,OBIS:9b50e444-9ea3-422f-8ccb-6de6dd45446c,Lagocephalus sceleratus,OBIS,e054ac7c-f865-4969-a38d-81f732b58565,34.997068,25.372259,2020-08-09,2020,HUMAN_OBSERVATION,,False,Girit
+temiz,,GBIF:6951918878,Lagocephalus sceleratus,GBIF,50c9509d-22c7-4a22-a47d-8c48425ef4a7,36.625183,29.076878,2021-06-08,2021,HUMAN_OBSERVATION,64.0,False,Türkiye batı / Doğu Ege adaları
+temiz,,GBIF:5890238135,Lagocephalus sceleratus,GBIF,50c9509d-22c7-4a22-a47d-8c48425ef4a7,32.934592,35.072042,2023-01-02,2023,HUMAN_OBSERVATION,,False,İsrail / Gazze
+temiz,,GBIF:4116667311,Lagocephalus sceleratus,GBIF,50c9509d-22c7-4a22-a47d-8c48425ef4a7,32.061169,34.759756,2023-05-13,2023,HUMAN_OBSERVATION,,False,İsrail / Gazze
+temiz,,GBIF:6399450325,Lagocephalus sceleratus,GBIF,50c9509d-22c7-4a22-a47d-8c48425ef4a7,32.809254,34.955788,2025-03-22,2025,HUMAN_OBSERVATION,145.0,False,İsrail / Gazze
+temiz,,GBIF:5292254769,Lagocephalus sceleratus,GBIF,50c9509d-22c7-4a22-a47d-8c48425ef4a7,37.125428,25.258157,2025-08-15,2025,HUMAN_OBSERVATION,12.0,False,"Yunanistan (Ege, Kiklad, Mora)"
+temiz,,GBIF:5830699485,Lagocephalus sceleratus,GBIF,50c9509d-22c7-4a22-a47d-8c48425ef4a7,37.144101,24.514644,2025-09-11,2025,HUMAN_OBSERVATION,4.0,True,"Yunanistan (Ege, Kiklad, Mora)"
+silindi,Konum belirsizliği > 10 km,GBIF:2856554389,Lagocephalus sceleratus,GBIF,50c9509d-22c7-4a22-a47d-8c48425ef4a7,35.092577,33.219,2020-05-17,2020,HUMAN_OBSERVATION,57802.0,True,Kıbrıs
+silindi,Konum belirsizliği > 10 km,GBIF:3416202263,Lagocephalus sceleratus,GBIF,50c9509d-22c7-4a22-a47d-8c48425ef4a7,36.454773,30.473564,2021-11-04,2021,HUMAN_OBSERVATION,28534.0,True,Türkiye güney
+silindi,Konum belirsizliği > 10 km,GBIF:3860487046,Lagocephalus sceleratus,GBIF,50c9509d-22c7-4a22-a47d-8c48425ef4a7,35.577189,27.190454,2022-06-17,2022,HUMAN_OBSERVATION,25008.0,False,Türkiye batı / Doğu Ege adaları
+silindi,"Tekrar eden kayıt (aynı yıl, ~500 m, uyumlu tarih, aynı gün farklı gözlemci değil)",GBIF:5195133619,Lagocephalus sceleratus,GBIF,d19b9fd8-f411-40aa-966a-481fc8cd0453,36.90424,25.97629,2020,2020,HUMAN_OBSERVATION,,False,"Yunanistan (Ege, Kiklad, Mora)"
+silindi,"Tekrar eden kayıt (aynı yıl, ~500 m, uyumlu tarih, aynı gün farklı gözlemci değil)",GBIF:5195136035,Lagocephalus sceleratus,GBIF,d19b9fd8-f411-40aa-966a-481fc8cd0453,40.66233,23.87149,2017,2017,HUMAN_OBSERVATION,,False,Kuzey Ege / Çanakkale
+silindi,"Tekrar eden kayıt (aynı yıl, ~500 m, uyumlu tarih, aynı gün farklı gözlemci değil)",OBIS:00dc52de-e6d6-426b-9c35-5f82dd4af94c,Lagocephalus sceleratus,OBIS,e054ac7c-f865-4969-a38d-81f732b58565,36.9902,25.1095,2019,2019,HUMAN_OBSERVATION,,False,"Yunanistan (Ege, Kiklad, Mora)"
+silindi,"Tekrar eden kayıt (aynı yıl, ~500 m, uyumlu tarih, aynı gün farklı gözlemci değil)",OBIS:04837587-9a5d-4a64-89ff-6d2534ddd8e0,Lagocephalus sceleratus,OBIS,e054ac7c-f865-4969-a38d-81f732b58565,36.700494,26.968215,2019,2019,HUMAN_OBSERVATION,,False,Türkiye batı / Doğu Ege adaları
+silindi,"Tekrar eden kayıt (aynı yıl, ~500 m, uyumlu tarih, aynı gün farklı gözlemci değil)",OBIS:3411c94f-3344-47a2-8eef-86b15afd5342,Lagocephalus sceleratus,OBIS,e054ac7c-f865-4969-a38d-81f732b58565,37.73049,27.03594,2018,2018,HUMAN_OBSERVATION,,True,Türkiye batı / Doğu Ege adaları
+silindi,"Tekrar eden kayıt (aynı yıl, ~500 m, uyumlu tarih, aynı gün farklı gözlemci değil)",OBIS:5c83818e-6d3e-49fe-810e-489cf980e1f0,Lagocephalus sceleratus,OBIS,e054ac7c-f865-4969-a38d-81f732b58565,36.33483,28.20951,2018,2018,HUMAN_OBSERVATION,,False,Türkiye batı / Doğu Ege adaları
+silindi,"Tekrar eden kayıt (aynı yıl, ~500 m, uyumlu tarih, aynı gün farklı gözlemci değil)",OBIS:5f97478d-0b2c-416e-9960-b3f2f8028780,Lagocephalus sceleratus,OBIS,e054ac7c-f865-4969-a38d-81f732b58565,36.03379,27.75785,2017,2017,HUMAN_OBSERVATION,,True,Türkiye batı / Doğu Ege adaları

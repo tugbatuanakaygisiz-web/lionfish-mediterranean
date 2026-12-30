@@ -1,0 +1,28 @@
+kaynak,adim,elenen,kalan,isaretlenen
+TOPLAM,Ham kayıt (GBIF + OBIS),0,500,0
+TOPLAM,Yokluk (absent) kaydı — ayrı dosyaya alındı,0,500,0
+TOPLAM,Yılı eksik,0,500,0
+TOPLAM,"Koordinat eksik veya (0,0)",0,500,0
+TOPLAM,Çalışma alanı dışı,0,500,0
+TOPLAM,Enlem = boylam (veri girişi hatası),0,500,0
+TOPLAM,Konum belirsizliği > 10 km,10,490,0
+TOPLAM,"Karada, denize > ~10 km uzak",0,490,0
+TOPLAM,"Tekrar eden kayıt (aynı yıl, ~500 m, uyumlu tarih, aynı gün farklı gözlemci değil)",129,361,0
+GBIF,Ham kayıt (GBIF + OBIS),0,243,0
+GBIF,Yokluk (absent) kaydı — ayrı dosyaya alındı,0,243,0
+GBIF,Yılı eksik,0,243,0
+GBIF,"Koordinat eksik veya (0,0)",0,243,0
+GBIF,Çalışma alanı dışı,0,243,0
+GBIF,Enlem = boylam (veri girişi hatası),0,243,0
+GBIF,Konum belirsizliği > 10 km,10,233,0
+GBIF,"Karada, denize > ~10 km uzak",0,233,0
+GBIF,"Tekrar eden kayıt (aynı yıl, ~500 m, uyumlu tarih, aynı gün farklı gözlemci değil)",40,193,0
+OBIS,Ham kayıt (GBIF + OBIS),0,257,0
+OBIS,Yokluk (absent) kaydı — ayrı dosyaya alındı,0,257,0
+OBIS,Yılı eksik,0,257,0
+OBIS,"Koordinat eksik veya (0,0)",0,257,0
+OBIS,Çalışma alanı dışı,0,257,0
+OBIS,Enlem = boylam (veri girişi hatası),0,257,0
+OBIS,Konum belirsizliği > 10 km,0,257,0
+OBIS,"Karada, denize > ~10 km uzak",0,257,0
+OBIS,"Tekrar eden kayıt (aynı yıl, ~500 m, uyumlu tarih, aynı gün farklı gözlemci değil)",89,168,0

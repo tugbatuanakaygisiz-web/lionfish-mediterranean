@@ -1,0 +1,72 @@
+{
+  "baslangic_hucre": 1,
+  "bakilan": 263,
+  "gercek_2018": 98,
+  "gercek_2025": 188,
+  "yontemler": {
+    "model": {
+      "b": 0.2371,
+      "L_km": 130,
+      "brier_ayar": 0.1055,
+      "brier_sinama": 0.2349,
+      "dolu_2018": 129,
+      "dolu_2025": 167,
+      "dogru_2025_yuzde": 76.8,
+      "yil_farki_ortanca": 2.0,
+      "auc_yeni": 0.669
+    },
+    "ilk_kural": {
+      "b": 0.5623,
+      "L_km": 90,
+      "brier_ayar": 0.1023,
+      "brier_sinama": 0.2847,
+      "dolu_2018": 118,
+      "dolu_2025": 263,
+      "dogru_2025_yuzde": 71.5,
+      "yil_farki_ortanca": 1.0,
+      "auc_yeni": 0.664
+    },
+    "puansiz": {
+      "b": 0.4217,
+      "L_km": 90,
+      "brier_ayar": 0.1058,
+      "brier_sinama": 0.3102,
+      "dolu_2018": 96,
+      "dolu_2025": 263,
+      "dogru_2025_yuzde": 71.5,
+      "yil_farki_ortanca": 1.0,
+      "auc_yeni": 0.638
+    },
+    "halka": {
+      "km_yil": 160,
+      "brier_ayar": 0.1413,
+      "brier_sinama": 0.3004,
+      "dolu_2018": 104,
+      "dolu_2025": 263,
+      "dogru_2025_yuzde": 71.5,
+      "yil_farki_ortanca": 1.0,
+      "auc_yeni": 0.679
+    },
+    "durgun": {
+      "brier_ayar": 0.0,
+      "brier_sinama": 0.2651,
+      "dolu_2018": 98,
+      "dolu_2025": 98,
+      "dogru_2025_yuzde": 65.8,
+      "yil_farki_ortanca": 0.0
+    }
+  },
+  "hepsi_dolu_2025_yuzde": 71.5,
+  "ileri_dolu_2035": {
+    "bugun_dolu": 188,
+    "e100": 242,
+    "e075": 244,
+    "e050": 242,
+    "e025": 245,
+    "a000": 240,
+    "a025": 247,
+    "a050": 250,
+    "a075": 251,
+    "a100": 252
+  }
+}

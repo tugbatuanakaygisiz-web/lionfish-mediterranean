@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aslan balığı Doğu Akdeniz'de</title>
+<link rel="icon" type="image/svg+xml" href="gorsel/simge.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="gorsel/simge-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="gorsel/simge-16.png">
+<link rel="icon" type="image/png" sizes="64x64" href="gorsel/simge-64.png">
+<meta name="description" content="Aslan balığının Doğu Akdeniz'deki yayılımını kış deniz suyu sıcaklığıyla inceleyen bağımsız veri bilimi araştırması.">
+<script>
+// Geniş ekranda sayfa 1400 piksellik düzeni orantılı büyütür; telefonda ve dar ekranda dokunmaz.
+function olcek(){var k=Math.max(1,innerWidth/1400),h=document.documentElement;window.__z=k;h.style.zoom=k;h.style.setProperty('--z',k)}
+olcek();addEventListener('resize',olcek);
+// Açılış alanı ekranın altına kadar uzansın: üstteki başlık ve menü dışında kalan yükseklik
+function acilisBoy(){var a=document.querySelector('.acilis');if(!a)return;var z=window.__z||1;document.documentElement.style.setProperty('--acilis-boy',Math.max(0,innerHeight/z-a.offsetTop)+'px')}
+addEventListener('DOMContentLoaded',acilisBoy);addEventListener('resize',acilisBoy);
+// Tema: kayıtlı seçim yoksa bilgisayarın ayarına uyar
+(function(){var t=null;try{t=localStorage.getItem('tema')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'koyu':'acik';document.documentElement.setAttribute('data-tema',t)})();
+addEventListener('DOMContentLoaded',function(){var b=document.querySelector('.tema');if(!b)return;function yaz(){var k=document.documentElement.getAttribute('data-tema')==='koyu';b.setAttribute('aria-label',k?'Açık temaya geç':'Koyu temaya geç')}yaz();b.addEventListener('click',function(){var h=document.documentElement,t=h.getAttribute('data-tema')==='koyu'?'acik':'koyu';h.setAttribute('data-tema',t);try{localStorage.setItem('tema',t)}catch(e){}yaz()})});
+</script>
+<style>
+:root{--zemin:#f6f9fb;--kagit:#edf3f8;--yazi:#1b2833;--soluk:#55666f;--cizgi:#d3dde5;--turuncu:#c8481a;--deniz:#17405f;--gece:#0f2c44;
+--k1:#dde9f1;--k2:#dcebe4;--k3:#f2e4da;--s1:#f5dcd0;--s2:#f7ecdf;--s3:#eecfc2}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;font:16px/1.65 "Segoe UI",system-ui,-apple-system,sans-serif;color:var(--yazi);background:var(--zemin)}
+img{max-width:100%;display:block}
+a{color:inherit}
+.kap{max-width:1200px;margin:0 auto;padding:0 40px}
+
+/* başlık */
+.ust{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 40px}
+.ad{display:flex;align-items:center;gap:16px;text-decoration:none}
+.isaret{width:84px;height:46px;background:url(gorsel/logo.png) left center/contain no-repeat;flex:none}
+.ad b{display:block;font-size:21px;font-weight:600;line-height:1.2;letter-spacing:-.005em}
+.ad small{display:block;font-size:13.5px;color:var(--soluk);margin-top:2px}
+.ust-sag{display:flex;align-items:center;gap:22px}
+.tema{width:38px;height:38px;flex:none;display:grid;place-items:center;padding:0;border:1px solid var(--yazi);border-radius:50%;background:none;color:var(--yazi);cursor:pointer}
+.tema:hover{background:var(--yazi);color:var(--zemin)}
+.tema svg{width:17px;height:17px;fill:currentColor;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.tema .gunes{fill:none}.tema .gunes circle{fill:currentColor;stroke:none}
+.tema .gunes,[data-tema="koyu"] .tema .ay{display:none}[data-tema="koyu"] .tema .gunes{display:block}
+.gh{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border:1px solid var(--yazi);border-radius:19px;text-decoration:none;color:var(--yazi);font-size:14px}
+.gh:hover{background:var(--yazi);color:#fff}
+.gh svg{width:16px;height:16px;fill:currentColor}
+
+nav{position:sticky;top:0;z-index:10;background:rgba(246,249,251,.96);backdrop-filter:blur(6px);border-top:1px solid var(--cizgi);border-bottom:1px solid var(--cizgi)}
+nav .kap{display:flex;align-items:center;height:60px;padding:0 40px;max-width:none}
+nav ul{display:flex;gap:40px;list-style:none;margin:0;padding:0;flex:1}
+nav a{text-decoration:none;font-size:17px;white-space:nowrap}
+nav ul a{position:relative;padding:18px 0}
+nav ul a:hover,nav ul a.su-an{color:var(--deniz)}
+nav ul a.su-an::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--turuncu)}
+.dil{font-size:15px;color:var(--soluk);display:flex;gap:6px;align-items:center}
+.dil b{color:var(--yazi);font-weight:600}
+.dil a{text-decoration:none}.dil a:hover{color:var(--turuncu)}
+
+/* açılış */
+.acilis{position:relative;height:var(--acilis-boy,calc(100vh / var(--z,1) - 150px));min-height:470px;overflow:hidden;color:#fff;
+background:radial-gradient(120% 70% at 50% -10%,#8fc0dc 0%,rgba(143,192,220,0) 60%),linear-gradient(180deg,#3f86b0 0%,#20587f 45%,#123a58 78%,#0c2a41 100%)}
+#deniz{position:absolute;inset:0;width:100%;height:100%;display:block}
+.acilis .orta{pointer-events:none;position:absolute;left:0;right:0;top:46%;transform:translateY(-50%);padding:0 40px;text-align:center;z-index:1}
+.acilis p.alt{margin:18px auto 0;max-width:640px;font-size:clamp(15px,calc(1.5vw / var(--z,1)),18px);line-height:1.55;color:#dbe9f3;text-shadow:0 1px 14px rgba(5,20,35,.4)}
+.acilis .dugmeler{justify-content:center;margin-top:28px;pointer-events:auto}
+.dugme.acik{border-color:transparent;background:var(--zemin);color:var(--yazi)}.dugme.acik:hover{background:#fff;color:var(--yazi)}
+.dugme.cizgili{border-color:rgba(255,255,255,.7);color:#fff}.dugme.cizgili:hover{background:rgba(255,255,255,.14);color:#fff}
+.dugme.harita-ikon::after{content:"→"}
+.dugme.asagi-ok::after{content:"↓"}
+.acilis h1{margin:0;text-align:center;font-weight:300;font-size:clamp(34px,calc(5.6vw / var(--z,1)),60px);line-height:1.08;letter-spacing:-.015em;text-shadow:0 2px 30px rgba(5,20,35,.35)}
+.acilis h1 em{font-style:italic;font-weight:400;color:#ffc2a3}
+.acilis .ek{position:absolute;left:40px;bottom:28px;font-size:14px;opacity:.85}
+.acilis .asagi{position:absolute;right:40px;bottom:22px;width:44px;height:44px;border:1px solid rgba(255,255,255,.6);border-radius:50%;display:grid;place-items:center;text-decoration:none}
+.acilis .asagi::before{content:"";width:10px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+
+/* bölümler */
+section{padding:96px 0}
+.giris{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.giris .sol{text-align:left}.giris h2.sol{margin-bottom:28px}
+.giris .buyuk{font-size:21px;line-height:1.6;margin:0 0 30px}
+.dugmeler{display:flex;flex-wrap:wrap;gap:12px}
+.dugme{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border:1px solid var(--yazi);border-radius:23px;text-decoration:none;font-size:15px;background:none;cursor:pointer;font-family:inherit;color:var(--yazi)}
+.dugme::after{content:"↗";font-size:15px}
+.dugme:hover{background:var(--yazi);color:#fff}
+.dugme.dolu{background:var(--k2);border-color:#7ea996}
+.dugme.dolu:hover{background:var(--deniz);border-color:var(--deniz)}
+figure{margin:0}
+figure img{background:#fff;border:1px solid var(--cizgi)}
+figcaption{font-size:13.5px;color:var(--soluk);margin-top:10px}
+.cizgi-ust{border-top:1px solid var(--cizgi)}
+.etiket{font-size:15px;font-weight:600;text-align:center;margin:0 0 10px}
+h2{font-size:clamp(30px,calc(3.8vw / var(--z,1)),50px);font-weight:300;line-height:1.12;letter-spacing:-.01em;margin:0 0 48px;text-align:center}
+h2 em{font-style:italic;font-weight:400;color:var(--deniz)}
+.sorular{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.soru{border-radius:28px;padding:30px 30px 34px;min-height:340px;display:flex;flex-direction:column}
+.soru:nth-child(1){background:var(--s1)}.soru:nth-child(2){background:var(--s2)}.soru:nth-child(3){background:var(--s3)}
+.soru small{font-size:14px;color:var(--soluk)}
+.soru h3{font-size:34px;font-weight:300;line-height:1.1;margin:10px 0 auto;letter-spacing:-.01em}
+.soru p{margin:28px 0 0;font-size:15.5px}
+.soru p b{font-weight:600}
+.sayilar{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--yazi)}
+.sayi{padding:26px 28px 6px 0}
+.sayi+.sayi{padding-left:28px;border-left:1px solid var(--cizgi)}
+.sayi b{display:block;font-size:48px;font-weight:300;line-height:1;color:var(--deniz);letter-spacing:-.02em}
+.sayi span{display:block;margin-top:14px;font-size:15px;color:var(--soluk)}
+.sinir{margin-top:56px;display:grid;grid-template-columns:220px 1fr;gap:32px;padding:30px 0 0;border-top:1px solid var(--cizgi)}
+.sinir h3{margin:0;font-size:20px;font-weight:600}
+.sinir ul{margin:0;padding:0 0 0 18px;columns:2;column-gap:48px}
+.sinir li{margin:0 0 10px;break-inside:avoid}
+
+/* harita bölümü */
+.harita-bolum{background:var(--gece);color:#e6eff6;padding:88px 0 96px}
+.harita-bolum h2{color:#fff}.harita-bolum h2 em{color:#ffc2a3}.harita-bolum .etiket{color:#b9cfdf}
+.harita-ust{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:28px}
+.harita-ust p{margin:0;max-width:620px;color:#c4d6e3}
+.harita-ust h2{text-align:left;margin:0 0 12px}
+#harita-cerceve{position:relative;height:calc(76vh / var(--z,1));min-height:460px;border-radius:20px;overflow:hidden;background:#16365a}
+#harita-cerceve iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#uyku{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:32px;background:linear-gradient(180deg,transparent 60%,rgba(8,22,34,.55));border:0;cursor:pointer;font:inherit;color:inherit}
+#uyku span{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:24px;background:var(--zemin);color:var(--yazi);font-size:15px}
+#harita-cerceve.tam{position:fixed;inset:0;height:auto;border-radius:0;z-index:50}
+#don{position:absolute;top:12px;left:12px;z-index:2;height:38px;padding:0 16px;border:0;border-radius:19px;background:var(--zemin);color:var(--yazi);font:inherit;font-size:14px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.harita-alt{display:flex;gap:28px;margin-top:18px;font-size:14px;color:#b9cfdf;flex-wrap:wrap}
+
+/* yöntem */
+.yontem{display:grid;grid-template-columns:1.05fr .95fr;gap:72px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--soluk);padding:0 0 10px;border-bottom:1px solid var(--yazi)}
+th:last-child,td:last-child{text-align:right}
+td{padding:11px 0;border-bottom:1px solid var(--cizgi);font-variant-numeric:tabular-nums}
+tr.top td{font-weight:600;border-bottom:1px solid var(--yazi)}
+.kaynaklar{margin:0;padding:0;list-style:none}
+.kaynaklar li{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--cizgi);font-size:15px}
+.kaynaklar li b{font-weight:600}
+h3.ara{font-size:20px;font-weight:600;margin:0 0 18px}
+.sekil-bas{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin:80px 0 24px;padding-top:28px;border-top:1px solid var(--cizgi)}
+.sekil-bas h3{margin:0;font-size:24px;font-weight:400}.sekil-bas span{font-size:14px;color:var(--soluk)}
+.sekiller{display:grid;grid-template-columns:repeat(2,1fr);gap:48px 56px}
+.sekiller figure{margin:0}
+.sekiller button{display:block;width:100%;padding:18px;border:1px solid var(--cizgi);border-radius:14px;background:#fff;cursor:zoom-in}
+.sekiller button:hover{border-color:var(--deniz);box-shadow:0 6px 22px rgba(23,64,95,.08)}
+.sekiller img{width:100%;height:340px;object-fit:contain;border:0;background:#fff}
+.sekiller figcaption{margin-top:16px;font-size:15.5px;line-height:1.6;color:var(--yazi)}
+.sekiller figcaption b{display:block;font-weight:600;margin-bottom:4px}
+.sekiller figcaption small{display:block;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--soluk);margin-bottom:2px}
+#buyut{border:0;padding:0;max-width:min(1100px,calc(94vw / var(--z,1)));max-height:calc(90vh / var(--z,1));overflow:hidden;background:#fff;border-radius:12px}
+#buyut::backdrop{background:rgba(10,25,38,.78)}
+#buyut img{display:block;max-width:100%;max-height:calc(90vh / var(--z,1) - 58px);width:auto;height:auto;margin:0 auto;border:0;object-fit:contain}
+#buyut .ust-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 16px;font-size:15px;border-bottom:1px solid var(--cizgi)}
+#buyut button{border:1px solid var(--yazi);background:none;border-radius:16px;height:32px;padding:0 14px;font:inherit;font-size:14px;cursor:pointer}
+
+/* makale */
+.makale{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.makale .sol{text-align:left}.makale h2{margin-bottom:0}
+.makale p{margin:0 0 24px;font-size:17px}
+.dugme.bekliyor{opacity:.45;cursor:default;pointer-events:none}
+.dugme.bekliyor::after{content:"yakında";font-size:12px;letter-spacing:.04em}
+
+/* hakkında */
+.hakkinda{display:grid;grid-template-columns:1fr 1fr;gap:72px}
+.hakkinda p{margin:0 0 14px;font-size:17px}
+.alinti{background:var(--kagit);border-radius:20px;padding:26px 28px;font-size:14.5px}
+.alinti b{display:block;margin-bottom:8px;font-size:15px}
+.alinti code{font-family:inherit}
+
+footer{background:var(--deniz);color:#c9dbe8;padding:64px 0 34px;font-size:14.5px}
+.alt-izgara{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer b{display:block;color:#fff;font-weight:600;margin-bottom:12px}
+footer ul{list-style:none;margin:0;padding:0}footer li{margin:0 0 8px}
+footer a{text-decoration:none}footer a:hover{color:#fff;text-decoration:underline}
+footer .kunye{margin:40px 0 0;font-size:12.5px;line-height:1.6;color:#a9c3d6}footer .kunye a{text-decoration:underline}
+.alt-son{margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,255,.18);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+
+/* koyu tema */
+[data-tema="koyu"]{color-scheme:dark;--zemin:#0e1a24;--kagit:#16263a;--yazi:#e2ebf2;--soluk:#9db0bf;--cizgi:#2a3c4c;--deniz:#8cbfe2;--k1:#172b3d;--k2:#16302a;--k3:#33261d;--s1:#38241f;--s2:#2f261d;--s3:#3b201c}
+[data-tema="koyu"] nav{background:rgba(14,26,36,.94)}
+[data-tema="koyu"] .isaret{filter:invert(1)}
+[data-tema="koyu"] .dugme:hover,[data-tema="koyu"] .gh:hover{color:var(--zemin)}
+[data-tema="koyu"] .dugme.dolu{border-color:#3f6b5a}
+[data-tema="koyu"] .dugme.dolu:hover{color:#0e1a24}
+[data-tema="koyu"] footer{background:#0a141c}
+[data-tema="koyu"] .harita-bolum{background:#0b1d2c}
+[data-tema="koyu"] #buyut{--yazi:#1b2833;--cizgi:#d3dde5;color:#1b2833}
+[data-tema="koyu"] .dugme.acik{background:#f6f9fb;color:#1b2833}
+
+/* orta genişlik */
+@media (max-width:1050px){
+  nav ul{gap:28px}
+  .sorular{grid-template-columns:1fr}.soru{min-height:0}.soru h3{margin-bottom:0}
+  .alt-izgara{grid-template-columns:1fr 1fr}
+}
+/* telefon */
+@media (max-width:760px){
+  .kap,nav .kap{padding:0 20px}
+  .ust{padding:14px 20px;gap:12px}
+  .ad{gap:10px;min-width:0}.ad b{font-size:15.5px;line-height:1.25}.ad small{display:none}.isaret{width:58px;height:32px}
+  .ust-sag{gap:10px}.dil{font-size:14px;gap:4px}.tema{width:34px;height:34px}
+  .gh span{display:none}.gh{width:34px;height:34px;padding:0;justify-content:center}
+  nav .kap{height:52px;overflow-x:auto;scrollbar-width:none;gap:24px}
+  nav ul{gap:24px;flex:none}
+  nav a{font-size:16px}nav ul a{padding:15px 0}
+  .acilis{min-height:560px}
+  .acilis .orta{padding:0 20px;top:47%}.acilis p.alt{font-size:15px}.acilis .dugme{height:42px;padding:0 16px;font-size:14px}
+  .acilis .ek{left:20px;right:80px}.acilis .asagi{right:20px}
+  section{padding:64px 0}
+  .giris,.yontem,.hakkinda,.makale{grid-template-columns:1fr;gap:40px}
+  .giris .buyuk{font-size:18px}
+  h2{margin-bottom:32px}
+  .sayilar{grid-template-columns:1fr 1fr}
+  .sayi{padding:22px 14px 10px 0}.sayi+.sayi{padding-left:0;border-left:0}
+  .sayi:nth-child(2n){padding-left:16px;border-left:1px solid var(--cizgi)}
+  .sayi:nth-child(n+3){border-top:1px solid var(--cizgi)}
+  .sayi b{font-size:36px}
+  .sinir{grid-template-columns:1fr;gap:14px}.sinir ul{columns:1}
+  .harita-bolum{padding:64px 0}
+  .harita-ust{flex-direction:column;align-items:flex-start;gap:0}
+  #harita-cerceve{height:68svh;border-radius:16px}
+  .kaynaklar li{grid-template-columns:1fr;gap:2px}
+  .sekiller{grid-template-columns:1fr;gap:36px}.sekiller img{height:240px}.sekil-bas{flex-direction:column;gap:4px;margin-top:56px}
+  .alt-izgara{grid-template-columns:1fr;gap:28px}
+}
+</style>
+</head>
+<body>
+<header class="ust">
+  <a class="ad" href="#"><span class="isaret" aria-hidden="true"></span><span><b>Aslan balığı Doğu Akdeniz'de</b><small>İstila cephesi ve kış deniz suyu sıcaklığı</small></span></a>
+  <div class="ust-sag">
+    <div class="dil"><b aria-current="page">TR</b><span aria-hidden="true">/</span><a href="en.html" hreflang="en" lang="en" title="English" onclick="var s=document.querySelector('nav ul a.su-an');this.href='en.html'+(s?s.hash:'')">EN</a></div>
+    <button class="tema" type="button" aria-label="Koyu temaya geç" title="Açık / koyu tema"><svg class="ay" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg><svg class="gunes" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg></button>
+    <a class="gh" href="https://github.com/tugbatuanakaygisiz-web/lionfish-mediterranean"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.22.48-2.69-1.07-2.69-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg><span>GitHub</span></a>
+  </div>
+</header>
+
+<nav aria-label="Bölümler">
+  <div class="kap">
+    <ul>
+      <li><a href="#proje">Proje</a></li>
+      <li><a href="#bulgular">Bulgular</a></li>
+      <li><a href="#harita">Harita</a></li>
+      <li><a href="#yontem">Veri ve yöntem</a></li>
+      <li><a href="#makale">Makale</a></li>
+      <li><a href="#hakkinda">Hakkında</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="acilis">
+  <canvas id="deniz" aria-hidden="true"></canvas>
+  <div class="orta">
+    <h1>Bir balığın Doğu Akdeniz'deki <em>yolculuğu</em>.</h1>
+    <p class="alt">Kızıldeniz'den gelen aslan balığı, 2010'lardan bu yana Doğu Akdeniz kıyılarında hızla yayılıyor. Açık kayıtlar ve uydu verisiyle nereye, ne hızla ilerlediğini ve kış suyu sıcaklığının bunda nasıl bir rol oynadığını inceliyorum.</p>
+    <div class="dugmeler"><button class="dugme acik harita-ikon" type="button" data-harita-ac>Etkileşimli haritayı aç</button><a class="dugme cizgili asagi-ok" href="#proje">Projeyi oku</a></div>
+  </div>
+  <p class="ek"><em>Pterois miles</em> · 1991–2026 · 4.420 ham kayıt · 40 yıllık deniz sıcaklığı</p>
+  <a class="asagi" href="#proje" aria-label="Aşağı in"></a>
+</div>
+
+<section id="proje">
+  <div class="kap giris">
+    <div>
+      <p class="etiket sol">Proje</p>
+      <h2 class="sol">Bir türün izini <em>açık veriyle</em> sürmek</h2>
+      <p class="buyuk">Aslan balığı Kızıldeniz'den Süveyş Kanalı yoluyla Akdeniz'e geçmiş, buraya ait olmayan bir tür. Bu bağımsız araştırmada, açık kayıtlar ve 40 yıllık uydu deniz sıcaklığıyla üç soruya yanıt arıyorum: Balık kuzeye ne hızla ilerledi? Bu ilerleme, denizin kışın ne kadar soğuduğuyla nasıl ilişkili? Deniz ısınırsa ne değişir?</p>
+      <p>En çok emeği, genelde atlanan adıma verdim: verilere güvenmeden önce onları temizlemek. Her kural ve her sonuç kodla birlikte açık.</p>
+      <div class="dugmeler"><a class="dugme" href="#harita">Haritayı aç</a><a class="dugme dolu" href="#bulgular">Bulguları oku</a></div>
+    </div>
+    <figure><img src="../sekiller/1_kayit_haritasi.png" alt="Doğu Akdeniz'de aslan balığı kayıtlarının haritası"><figcaption>Analize giren 2.065 kayıt, 1991–2026. Doğu Akdeniz (30–41°K, 22–37°D).</figcaption></figure>
+  </div>
+</section>
+
+<section class="cizgi-ust" id="sorular" style="padding-top:72px">
+  <div class="kap">
+    <p class="etiket">Araştırmanın soruları</p>
+    <h2>Bir istilayı anlamak için <em>üç soru</em></h2>
+    <div class="sorular">
+      <article class="soru"><small>Soru 1</small><h3>Ne hızla ilerliyor?</h3><p>2013–2025'te kuzeye <b>yılda yaklaşık 45 km</b>. 2021'den beri öncü kenar (balığın kaydedildiği en kuzey noktalar) yerinde sayıyor. Ama aynı yıllarda gözlem de azaldı; balığın durup durmadığını söyleyemiyorum.</p></article>
+      <article class="soru"><small>Soru 2</small><h3>Kış sıcaklığı mı belirliyor?</h3><p>Kışın en düşük su sıcaklığı, balığın vardığı yerleri <b>yıllık ortalamadan daha iyi</b> açıklıyor. Ama bir sınır yok: kışın 12,3 °C'ye düşen bir kıyıda bile kaydı var.</p></article>
+      <article class="soru"><small>Soru 3</small><h3>Deniz ısınırsa ne olur?</h3><p>Türkiye kıyısında balığa uygun kıyı bugün 1.832 km, 1 °C ısınmada 2.108 km hesaplanıyor. Ancak bu artış <b>belirsiz</b>; kesin bir tahmin değil.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="bulgular">
+  <div class="kap">
+    <p class="etiket">Bulgular</p>
+    <h2>Sayılarla <em>sonuç</em></h2>
+    <div class="sayilar">
+      <div class="sayi"><b>%47</b><span>ham kayıtların bu kadarı tekrar çıktı: aynı yıl, yaklaşık aynı yer, uyumlu tarih.</span></div>
+      <div class="sayi"><b>2.077</b><span>temiz kayıt kaldı (4.420 ham kayıttan). Tarihi şüpheli 12 kaydı analize almadım; analizde 2.065 kayıt var.</span></div>
+      <div class="sayi"><b>44,8 km</b><span>yılda kuzeye ilerleme, 2013–2025 (%95 aralık 34,9–50,1).</span></div>
+      <div class="sayi"><b>%77</b><span>Yayılma modeli, 2025'te gözlem yapılan kıyıların bu kadarında doğru tahmin veriyor. Her yerde balık var deseydim %72 tutardı.</span></div>
+    </div>
+    <div class="sinir">
+      <h3>Neyi söylemiyorum?</h3>
+      <ul>
+        <li>Balığın bir kıyıya ulaşmış olma olasılığı 17,2 °C'de yarıyı geçiyor, ama bu geçemediği bir sınır değil. Yıllar birlikte alındığı için yüksek çıkıyor; yalnız 2025'e bakınca 15,9 °C.</li>
+        <li>Hızın ne kadarının artan gözlemden geldiği bu veriyle ölçülemiyor.</li>
+        <li>Yerli türlerin azaldığına dair bir sonuç yok; bu çalışma onu ölçmedi.</li>
+        <li>OBIS'in ayrı modeliyle kısmi uyum bir doğrulama değil; ikisi de aynı kayıtları kullanıyor.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="harita-bolum" id="harita">
+  <div class="kap">
+    <div class="harita-ust">
+      <div><p class="etiket" style="text-align:left">Etkileşimli harita</p><h2>Kendiniz <em>deneyin</em></h2></div>
+      <p>Her turuncu nokta bir kayıt. Haritaya bir balık bırakın, suyu ısıtıp soğutun, yıl yıl yayılmayı oynatın ve hangi kıyıların uygun hâle geldiğini görün.</p>
+    </div>
+    <div id="harita-cerceve">
+      <iframe src="../simulasyon/index.html" title="Etkileşimli Doğu Akdeniz haritası" loading="lazy" tabindex="-1"></iframe>
+      <button id="uyku" type="button"><span>Haritayı kullanmak için tıklayın</span></button>
+      <button id="don" type="button" hidden>‹ Siteye dön</button>
+    </div>
+    <div class="harita-alt"><span>Turuncu noktalar analize giren 2.065 kayıttır.</span><span>Çıkmak için “Siteye dön” ya da Esc.</span></div>
+  </div>
+</section>
+
+<section id="yontem">
+  <div class="kap">
+    <p class="etiket">Veri ve yöntem</p>
+    <h2>Önce <em>temizlik</em>, sonra analiz</h2>
+    <div class="yontem">
+      <div>
+        <h3 class="ara">Kayıtlar nasıl temizlendi</h3>
+        <table>
+          <tr><th>Adım</th><th>Çıkan</th><th>Kalan</th></tr>
+          <tr><td>Ham kayıt (GBIF 1.408, OBIS 2.926, literatür 86)</td><td>–</td><td>4.420</td></tr>
+          <tr><td>Yokluk kayıtları (ayrı tutuldu)</td><td>108</td><td>4.312</td></tr>
+          <tr><td>Yılı ya da konumu belirsiz</td><td>68</td><td>4.244</td></tr>
+          <tr><td>Karada, denizden ~10 km uzak</td><td>70</td><td>4.174</td></tr>
+          <tr><td>Tekrarlar (aynı yıl, ~500 m, uyumlu tarih)</td><td>2.056</td><td>2.118</td></tr>
+          <tr class="top"><td>Veri tabanında zaten olan literatür kaydı</td><td>41</td><td>2.077</td></tr>
+        </table>
+      </div>
+      <div>
+        <h3 class="ara">Kaynaklar</h3>
+        <ul class="kaynaklar">
+          <li><b>GBIF</b><span>Küresel biyoçeşitlilik kayıtları; iNaturalist gözlemleri dahil.</span></li>
+          <li><b>OBIS</b><span>Deniz canlıları kayıtları; ORMEF derlemesi.</span></li>
+          <li><b>Literatür</b><span>Bilimsel yayınlardan derlenen 86 kayıt.</span></li>
+          <li><b>Deniz sıcaklığı</b><span>NOAA Coral Reef Watch, aylık, 5 km; 1985'ten bugüne.</span></li>
+          <li><b>Izgara</b><span>Denizi yaklaşık 25 km'lik karelere böldüm (0,25°; şekillerde "hücre"); karşılaştırmalar 351 kıyı parçasında.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sekil-bas"><h3>Şekillerle sonuçlar</h3><span>Büyütmek için şekle tıklayın.</span></div>
+    <div class="sekiller">
+      <figure><button type="button" data-buyut="../sekiller/2_yayilim_cephesi.png" data-baslik="Şekil 1 · Balık her yıl ne kadar kuzeyde?"><img src="../sekiller/2_yayilim_cephesi.png" alt="Balık her yıl ne kadar kuzeyde?" loading="lazy"></button>
+        <figcaption><small>Şekil 1</small><b>Balık her yıl ne kadar kuzeyde?</b>Üstteki turuncu çizgi öncü kenar: o yıla kadar balığın kaydedildiği en kuzey noktalar. 2013–2025 arasında yılda yaklaşık 45 km kuzeye ilerlemiş. Ortadaki mavi çizgi yerleşik kenar: balığın en az iki ayrı yılda görüldüğü yerler; o da benzer hızda ilerlemiş. 2021'den sonra turuncu çizgi düzleşiyor, ama aynı yıllarda kayıt da azaldı (alttaki çubuklar); durdu mu, bilinmiyor.</figcaption></figure>
+      <figure><button type="button" data-buyut="../sekiller/3_termal_nis.png" data-baslik="Şekil 2 · Balık hangi kış sıcaklığındaki kıyılarda?"><img src="../sekiller/3_termal_nis.png" alt="Balık hangi kış sıcaklığındaki kıyılarda?" loading="lazy"></button>
+        <figcaption><small>Şekil 2</small><b>Balık hangi kış sıcaklığındaki kıyılarda?</b>Mavi: bütün kıyıların kışın en düşük su sıcaklığı. Turuncu: balık kaydı olan kıyılar. Kayıtlar daha ılık kışlı kıyılarda toplanıyor. Kayıtlı kıyıların yaklaşık %95'i kesikli çizgiden (14,5 °C) ılık; ama bu bir sınır değil, kışın 12,3 °C'ye düşen bir kıyıda bile kaydı var.</figcaption></figure>
+      <figure><button type="button" data-buyut="../sekiller/6_esik.png" data-baslik="Şekil 3 · Kış ılıdıkça ulaşma olasılığı"><img src="../sekiller/6_esik.png" alt="Kış ılıdıkça ulaşma olasılığı" loading="lazy"></button>
+        <figcaption><small>Şekil 3</small><b>Kış ılıdıkça ulaşma olasılığı</b>Eğri, kışın en düşük su sıcaklığına göre balığın bir kıyıya o yıla kadar ulaşmış olma olasılığı. Yarıyı geçtiği yer 17,2 °C; ama bu da sınır değil: yıllar birlikte alındığı için yüksek çıkıyor, yalnız 2025'e bakınca 15,9 °C (alt grafik).</figcaption></figure>
+      <figure><button type="button" data-buyut="../sekiller/9_senaryo_10.png" data-baslik="Şekil 4 · Deniz 1 °C ısınırsa"><img src="../sekiller/9_senaryo_10.png" alt="Deniz 1 °C ısınırsa" loading="lazy"></button>
+        <figcaption><small>Şekil 4</small><b>Deniz 1 °C ısınırsa</b>Modelin, deniz 1 °C ısındığında hangi kıyıları balığa uygun bulduğu. Türkiye kıyısında uygun kıyı 1.832 km'den (%95 aralık 1.351–2.430) 2.108 km'ye (1.209–2.526) çıkıyor. İki aralık büyük ölçüde çakıştığı için bu artış belirsiz, kesin bir tahmin değil.</figcaption></figure>
+    </div>
+    <dialog id="buyut"><div class="ust-bar"><b></b><button type="button" data-kapat>Kapat</button></div><img alt=""></dialog>
+  </div>
+</section>
+
+<section class="cizgi-ust" id="makale">
+  <div class="kap makale">
+    <div>
+      <p class="etiket sol">Makale</p>
+      <h2 class="sol">Makalenin tamamı <em>yakında</em></h2>
+    </div>
+    <div>
+      <p>Bu çalışmanın makalesini yazıyorum. Bitince tam metnini burada, şekilleriyle birlikte okuyabilecek, PDF olarak da indirebileceksiniz.</p>
+      <div class="dugmeler"><span class="dugme bekliyor" aria-disabled="true">Makaleyi oku</span><span class="dugme bekliyor" aria-disabled="true">PDF olarak indir</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cizgi-ust" id="hakkinda">
+  <div class="kap">
+    <p class="etiket">Hakkında</p>
+    <h2>Bağımsız bir <em>veri bilimi</em> çalışması</h2>
+    <div class="hakkinda">
+      <div>
+        <p>Ben <b>Tuğba Tuana Kaygısız</b>, Veri Bilimi ve Analitiği öğrencisiyim. Bu çalışmayı bağımsız olarak yürütüyorum. Ana testleri sonuçları görmeden önce belirledim, sonradan eklediklerimi ayrıca belirttim. Her haftayı bir raporla kayda geçirdim.</p>
+        <p>Kod MIT lisansıyla, türetilen veriler kendi lisanslarıyla açık. Hata görürseniz GitHub'da bildirebilirsiniz.</p>
+        <div class="dugmeler" style="margin-top:24px"><a class="dugme" href="https://github.com/tugbatuanakaygisiz-web/lionfish-mediterranean">Kodu incele</a></div>
+      </div>
+      <div class="alinti"><b>Kaynak gösterme</b>Kaygısız, T. T. (2026). <i>Aslan balığı Doğu Akdeniz'de: istila cephesi ve kış deniz suyu sıcaklığı.</i> github.com/tugbatuanakaygisiz-web/lionfish-mediterranean</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="kap">
+    <div class="alt-izgara">
+      <div><b>Aslan balığı Doğu Akdeniz'de</b>Açık veriyle, aslan balığının yayılımını ve kış deniz suyu sıcaklığını inceleyen bağımsız araştırma.</div>
+      <div><b>Bölümler</b><ul><li><a href="#proje">Proje</a></li><li><a href="#bulgular">Bulgular</a></li><li><a href="#harita">Harita</a></li><li><a href="#yontem">Veri ve yöntem</a></li><li><a href="#makale">Makale</a></li><li><a href="#hakkinda">Hakkında</a></li></ul></div>
+      <div><b>Veri</b><ul><li><a href="https://www.gbif.org">GBIF</a></li><li><a href="https://obis.org">OBIS</a></li><li><a href="https://coralreefwatch.noaa.gov">NOAA Coral Reef Watch</a></li></ul></div>
+      <div><b>Proje</b><ul><li><a href="https://github.com/tugbatuanakaygisiz-web/lionfish-mediterranean">GitHub</a></li><li><a href="https://github.com/tugbatuanakaygisiz-web/lionfish-mediterranean/blob/main/LICENSE">Lisans</a></li></ul></div>
+    </div>
+    <p class="kunye">Açılış fotoğrafı: <a href="https://commons.wikimedia.org/wiki/File:Costa_Cabo_de_Gata_15.JPG">“Costa Cabo de Gata 15”</a>, Nachosan, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.tr">CC BY-SA 3.0</a>; küçültüldü, sayfada hafifçe hareketlendirilip koyulaştırıldı. Aslan balıkları: iNaturalist fotoğraflarından arka planı çıkarılarak kesildi; Julien Renoult (<a href="https://www.inaturalist.org/photos/581833639">1</a>, <a href="https://www.inaturalist.org/photos/581833666">2</a>), <a href="https://www.inaturalist.org/photos/426926482">Eleftherios Katsillis</a>, <a href="https://www.inaturalist.org/photos/238341167">shahar chaikin</a>; hepsi <a href="https://creativecommons.org/licenses/by/4.0/deed.tr">CC BY 4.0</a>. Logo: Francis Day, <a href="https://commons.wikimedia.org/wiki/File:The_fishes_of_India;_being_a_natural_history_of_the_fishes_known_to_inhabit_the_seas_and_fresh_waters_of_India,_Burma,_and_Ceylon_(1875)_(14593477678).jpg"><i>The Fishes of India</i> (1875)</a>, Wikimedia Commons, kamu malı; yalnız sırt dikenleri kesilip ters çevrildi.</p>
+    <div class="alt-son"><span>© 2026 Tuğba Tuana Kaygısız</span><span>Son güncelleme 30 Aralık 2026</span></div>
+  </div>
+</footer>
+
+<script>
+const c=document.getElementById('harita-cerceve'),u=document.getElementById('uyku'),d=document.getElementById('don'),f=c.querySelector('iframe');
+function ac(){c.classList.add('tam');u.hidden=true;d.hidden=false;f.tabIndex=0;document.body.style.overflow='hidden';f.focus()}
+// Kapanınca haritanın kendi geri adımlarını geri sar: tarayıcının geri tuşu kapalı haritayı oynatmasın
+function sar(){try{var h=f.contentWindow.history,k=h.state&&h.state.kat;if(k>0)h.go(-k)}catch(e){}}
+function kapa(){sar();c.classList.remove('tam');u.hidden=false;d.hidden=true;f.tabIndex=-1;document.body.style.overflow=''}
+u.onclick=ac;
+const bd=document.getElementById('buyut');
+document.querySelectorAll('[data-buyut]').forEach(b=>b.onclick=()=>{bd.querySelector('img').src=b.dataset.buyut;bd.querySelector('img').alt=b.dataset.baslik;bd.querySelector('b').textContent=b.dataset.baslik;bd.showModal()});
+bd.querySelector('[data-kapat]').onclick=()=>bd.close();bd.onclick=e=>{if(e.target===bd)bd.close()};
+document.querySelectorAll('[data-harita-ac]').forEach(b=>b.onclick=()=>{document.getElementById('harita').scrollIntoView({behavior:'instant'});ac()});d.onclick=kapa;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&c.classList.contains('tam'))kapa()});
+// menüde bulunulan bölümü işaretle
+const linkler=[...document.querySelectorAll('nav ul a')];
+const gozcu=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)linkler.forEach(a=>a.classList.toggle('su-an',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['proje','bulgular','harita','yontem','makale','hakkinda'].forEach(i=>gozcu.observe(document.getElementById(i)));
+</script>
+<script src="deniz.js"></script>
+</body>
+</html>

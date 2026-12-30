@@ -1,0 +1,568 @@
+{
+  "girdi_kayit_sayisi": 2077,
+  "hucreye_baglanamayan_kayit": 1,
+  "cikarilan_hata_kaydi": 0,
+  "cikarilan_ilk_kayittan_once": 11,
+  "konum_kaba_kayit_dahil": 4,
+  "kiyi_hucre_sayisi": 351,
+  "deniz_hucre_sayisi": 1346,
+  "son_tam_yil": 2025,
+  "kuzey_oncu_hiz": {
+    "km_yil": 44.8,
+    "r2": 0.88,
+    "yillar": "2013–2025"
+  },
+  "kuzey_oncu_son_enlem": 40.23,
+  "kuzey_yerlesik_hiz": {
+    "km_yil": 44.9,
+    "r2": 0.95,
+    "yillar": "2015–2025"
+  },
+  "kuzey_yerlesik_son_enlem": 39.98,
+  "ege_kuzey_oncu_hiz": {
+    "km_yil": 42.4,
+    "r2": 0.69,
+    "yillar": "2017–2025"
+  },
+  "ege_kuzey_oncu_son_enlem": 40.23,
+  "ege_kuzey_yerlesik_hiz": {
+    "km_yil": 51.9,
+    "r2": 0.93,
+    "yillar": "2018–2025"
+  },
+  "ege_kuzey_yerlesik_son_enlem": 39.98,
+  "eski_kuzey_p95_hiz": {
+    "km_yil": 27.2,
+    "r2": 0.87,
+    "yillar": "2013–2025"
+  },
+  "eski_kuzey_p95_son_enlem": 39.02,
+  "hiz_araliklari": {
+    "kuzey_oncu": {
+      "2011–2016": 41.1,
+      "2011–2017": 36.5,
+      "2011–2018": 32.7,
+      "2011–2019": 45.1,
+      "2011–2020": 53.7,
+      "2011–2021": 56.7,
+      "2011–2022": 55.8,
+      "2011–2023": 53.1,
+      "2011–2024": 49.7,
+      "2011–2025": 46.2,
+      "2011–2026": 42.7,
+      "2012–2017": 36.5,
+      "2012–2018": 32.7,
+      "2012–2019": 45.1,
+      "2012–2020": 53.7,
+      "2012–2021": 56.7,
+      "2012–2022": 55.8,
+      "2012–2023": 53.1,
+      "2012–2024": 49.7,
+      "2012–2025": 46.2,
+      "2012–2026": 42.7,
+      "2013–2018": 22.7,
+      "2013–2019": 41.4,
+      "2013–2020": 53.2,
+      "2013–2021": 57.0,
+      "2013–2022": 55.8,
+      "2013–2023": 52.6,
+      "2013–2024": 48.8,
+      "2013–2025": 44.8,
+      "2013–2026": 41.1,
+      "2014–2019": 44.4,
+      "2014–2020": 58.7,
+      "2014–2021": 62.0,
+      "2014–2022": 59.5,
+      "2014–2023": 54.9,
+      "2014–2024": 50.0,
+      "2014–2025": 45.2,
+      "2014–2026": 40.8,
+      "2015–2020": 72.3,
+      "2015–2021": 72.7,
+      "2015–2022": 66.9,
+      "2015–2023": 59.7,
+      "2015–2024": 52.7,
+      "2015–2025": 46.6,
+      "2015–2026": 41.2,
+      "2016–2021": 85.0,
+      "2016–2022": 73.9,
+      "2016–2023": 63.2,
+      "2016–2024": 53.9,
+      "2016–2025": 46.3,
+      "2016–2026": 40.0
+    },
+    "kuzey_yerlesik": {
+      "2011–2016": 99.9,
+      "2011–2017": 67.7,
+      "2011–2018": 52.2,
+      "2011–2019": 40.3,
+      "2011–2020": 45.4,
+      "2011–2021": 48.8,
+      "2011–2022": 51.6,
+      "2011–2023": 52.0,
+      "2011–2024": 49.9,
+      "2011–2025": 48.5,
+      "2011–2026": 46.0,
+      "2012–2017": 67.7,
+      "2012–2018": 52.2,
+      "2012–2019": 40.3,
+      "2012–2020": 45.4,
+      "2012–2021": 48.8,
+      "2012–2022": 51.6,
+      "2012–2023": 52.0,
+      "2012–2024": 49.9,
+      "2012–2025": 48.5,
+      "2012–2026": 46.0,
+      "2013–2018": 52.2,
+      "2013–2019": 40.3,
+      "2013–2020": 45.4,
+      "2013–2021": 48.8,
+      "2013–2022": 51.6,
+      "2013–2023": 52.0,
+      "2013–2024": 49.9,
+      "2013–2025": 48.5,
+      "2013–2026": 46.0,
+      "2014–2019": 40.3,
+      "2014–2020": 45.4,
+      "2014–2021": 48.8,
+      "2014–2022": 51.6,
+      "2014–2023": 52.0,
+      "2014–2024": 49.9,
+      "2014–2025": 48.5,
+      "2014–2026": 46.0,
+      "2015–2020": 31.7,
+      "2015–2021": 40.0,
+      "2015–2022": 45.7,
+      "2015–2023": 47.5,
+      "2015–2024": 45.9,
+      "2015–2025": 44.9,
+      "2015–2026": 42.6,
+      "2016–2021": 45.4,
+      "2016–2022": 51.1,
+      "2016–2023": 52.1,
+      "2016–2024": 49.0,
+      "2016–2025": 47.2,
+      "2016–2026": 44.1
+    },
+    "eski_kuzey_p95": {
+      "2011–2016": -5.8,
+      "2011–2017": -0.4,
+      "2011–2018": 3.5,
+      "2011–2019": 8.0,
+      "2011–2020": 13.2,
+      "2011–2021": 21.2,
+      "2011–2022": 24.6,
+      "2011–2023": 25.6,
+      "2011–2024": 25.4,
+      "2011–2025": 24.5,
+      "2011–2026": 23.4,
+      "2012–2017": -0.4,
+      "2012–2018": 3.5,
+      "2012–2019": 8.0,
+      "2012–2020": 13.2,
+      "2012–2021": 21.2,
+      "2012–2022": 24.6,
+      "2012–2023": 25.6,
+      "2012–2024": 25.4,
+      "2012–2025": 24.5,
+      "2012–2026": 23.4,
+      "2013–2018": 6.9,
+      "2013–2019": 11.7,
+      "2013–2020": 17.3,
+      "2013–2021": 26.2,
+      "2013–2022": 29.3,
+      "2013–2023": 29.6,
+      "2013–2024": 28.7,
+      "2013–2025": 27.2,
+      "2013–2026": 25.5,
+      "2014–2019": 16.6,
+      "2014–2020": 22.4,
+      "2014–2021": 32.3,
+      "2014–2022": 34.7,
+      "2014–2023": 34.0,
+      "2014–2024": 32.1,
+      "2014–2025": 29.8,
+      "2014–2026": 27.4,
+      "2015–2020": 27.5,
+      "2015–2021": 38.7,
+      "2015–2022": 40.1,
+      "2015–2023": 38.1,
+      "2015–2024": 35.0,
+      "2015–2025": 31.7,
+      "2015–2026": 28.6,
+      "2016–2021": 46.3,
+      "2016–2022": 45.9,
+      "2016–2023": 42.0,
+      "2016–2024": 37.3,
+      "2016–2025": 32.9,
+      "2016–2026": 29.0
+    }
+  },
+  "isgal_edilen_hucre_ilk": "5 (2012)",
+  "isgal_edilen_hucre_son": "222 (2026)",
+  "bati_not": "Batı cephesi 2019'da çalışma alanı sınırına (22°D) dayandı; batı hızı ölçülmez (Karar 2). 2013–2019 ilerlemesi yalnız alt sınırdır.",
+  "duyarlilik_kayit_sayisi": 1437,
+  "duyarlilik_kuzey_oncu_hiz": {
+    "km_yil": 43.4,
+    "r2": 0.91,
+    "yillar": "2014–2025"
+  },
+  "duyarlilik_kuzey_yerlesik_hiz": {
+    "km_yil": 48.8,
+    "r2": 0.96,
+    "yillar": "2015–2025"
+  },
+  "analiz_kayit_sayisi": 2065,
+  "cephe_hucreleri_kis_sst": {
+    "en_dusuk": 12.47,
+    "medyan": 14.33,
+    "en_yuksek": 14.61
+  },
+  "sicakliksiz_kayit": 0,
+  "sicakliksiz_kayit_yillari": {},
+  "kiyi_kayitli_hucre": 186,
+  "kiyi_arkaplan_hucre": 351,
+  "hucre_kis_sst_p05": 14.7,
+  "hucre_kis_sst_p05_aralik95": [
+    14.33,
+    15.15
+  ],
+  "hucre_kis_sst_medyan": 16.46,
+  "arkaplan_kis_sst_medyan": 16.18,
+  "mannwhitney_p": 4.46e-05,
+  "esik_C": 14.5,
+  "eski_kayit_kis_sst_p05": 15.56,
+  "eski_kayit_kis_sst_medyan": 16.98,
+  "eski_mannwhitney_p": 1.89e-25,
+  "eski_esik_C": 15.5,
+  "esik_ustu_alan_erken": 87.0,
+  "esik_ustu_alan_son": 92.6,
+  "auc_lojistik": 0.605,
+  "auc_rastgele_orman": 0.71,
+  "model_hucre_sayisi": 351,
+  "model_var_hucre": 172,
+  "eski_auc_lojistik": 0.535,
+  "eski_auc_rastgele_orman": 0.661,
+  "eski_model_hucre_sayisi": 1346,
+  "eski_model_var_hucre": 208,
+  "auc_lojistik_rastgele_bolum": {
+    "ortanca": 0.693,
+    "aralik95": [
+      0.63,
+      0.74
+    ],
+    "tekrar": 300
+  },
+  "auc_rastgele_orman_rastgele_bolum": {
+    "ortanca": 0.716,
+    "aralik95": [
+      0.65,
+      0.755
+    ],
+    "tekrar": 100
+  },
+  "ilk_kayittan_once_dahil": {
+    "analiz_kayit_sayisi": 2076,
+    "kuzey_oncu_hiz": {
+      "km_yil": 1.8,
+      "r2": 0.72,
+      "yillar": "2008–2025"
+    },
+    "kuzey_yerlesik_hiz": {
+      "km_yil": 40.0,
+      "r2": 0.89,
+      "yillar": "2015–2025"
+    },
+    "kuzey_oncu_son_enlem": 40.38,
+    "kuzey_yerlesik_son_enlem": 40.17,
+    "eski_kuzey_p95_hiz": {
+      "km_yil": -8.5,
+      "r2": 0.52,
+      "yillar": "2008–2025"
+    },
+    "hucre_kis_sst_p05": 14.27,
+    "esik_C": 14.5,
+    "auc_lojistik": 0.605,
+    "auc_rastgele_orman": 0.71
+  },
+  "ege_enlem_kis_sst": {
+    "36.02": 16.26,
+    "36.27": 16.31,
+    "36.52": 16.36,
+    "36.77": 16.26,
+    "37.02": 16.08,
+    "37.27": 16.0,
+    "37.52": 15.77,
+    "37.77": 15.67,
+    "38.02": 15.5,
+    "38.27": 15.13,
+    "38.52": 15.06,
+    "38.77": 15.05,
+    "39.02": 14.96,
+    "39.27": 14.87,
+    "39.52": 14.69,
+    "39.77": 14.41,
+    "40.02": 13.72,
+    "40.27": 13.08,
+    "40.52": 12.68,
+    "40.77": 12.35
+  },
+  "isinma_yillari": "1985–2026",
+  "isinma_nw_gecikme": 3,
+  "kis_isinma_C_10yil": 0.32,
+  "kis_isinma_C_10yil_aralik95": [
+    0.22,
+    0.42
+  ],
+  "kis_isinma_C_10yil_duz_aralik95": [
+    0.22,
+    0.42
+  ],
+  "kis_isinma_artik_bagimlilik": 0.06,
+  "yaz_isinma_C_10yil": 0.43,
+  "yaz_isinma_C_10yil_aralik95": [
+    0.33,
+    0.53
+  ],
+  "yaz_isinma_C_10yil_duz_aralik95": [
+    0.33,
+    0.53
+  ],
+  "yaz_isinma_artik_bagimlilik": 0.0,
+  "h3_hiz_araliklari": {
+    "tekrar": 1000,
+    "tohum": 0,
+    "girdi_izi": "3ff52d352a38d6f8",
+    "kaynak": "data/yayilim_belirsizlik.json (scripts/yayilim.py)",
+    "kuzey_oncu": {
+      "km_yil": 44.8,
+      "yillar": "2013–2025",
+      "aralik95_hucre": [
+        34.9,
+        50.1
+      ],
+      "aralik95_veri_seti": [
+        26.3,
+        49.0
+      ],
+      "dusen_tekrar_hucre": 0,
+      "dusen_tekrar_veri_seti": 0
+    },
+    "kuzey_yerlesik": {
+      "km_yil": 44.9,
+      "yillar": "2015–2025",
+      "aralik95_hucre": [
+        30.4,
+        56.2
+      ],
+      "aralik95_veri_seti": [
+        0.5,
+        56.5
+      ],
+      "dusen_tekrar_hucre": 0,
+      "dusen_tekrar_veri_seti": 22
+    },
+    "durum": "güncel"
+  },
+  "kirilma_yili": {
+    "kuzey_oncu": {
+      "yil": 2021.62,
+      "aralik95": [
+        2018.57,
+        2023.0
+      ],
+      "davies_p": 0.1419,
+      "p_permutasyon": 0.6854,
+      "permutasyon_gucu_durus": 0.168
+    },
+    "kuzey_yerlesik": {
+      "yil": 2017.89,
+      "aralik95": [
+        2017.0,
+        2023.0
+      ],
+      "davies_p": 0.4306,
+      "p_permutasyon": 0.7848
+    }
+  },
+  "h4_olcut_karsilastirmasi": {
+    "kaynak": "data/olcut_karsilastirma.json (scripts/olcutler.py)",
+    "yontem": "docs/analiz-olcutler.md",
+    "girdi_izi": "e5a9a126834789cd",
+    "tekrar": 1000,
+    "tohum": 0,
+    "kiyi_hucre": 351,
+    "satir": 4563,
+    "yil_araligi": [
+      2013,
+      2025
+    ],
+    "karsilastirilan_olcut_sayisi": 6,
+    "karar": "en_iyi",
+    "secilen_olcut": "kis_min",
+    "secim_nedeni": "ΔAIC ≥ 2 ile en iyi",
+    "ikinci_olcut": "ay_ustu_16c",
+    "ilk_iki_delta_aic": 17.26,
+    "delta_aic": {
+      "kis_min": 0.0,
+      "yillik_ort": 331.64,
+      "agustos_ort": 718.7,
+      "ay_ustu_14c": 349.69,
+      "ay_ustu_15c": 138.8,
+      "ay_ustu_16c": 17.26
+    },
+    "blok_secilen_en_iyi_orani": 0.6286,
+    "kis_minus_yillik_delta_aic": 331.64,
+    "kis_minus_yillik_blok_ge2_orani": 0.997,
+    "esik_kis_min_C": 17.213,
+    "esik_blok_aralik95": [
+      16.8,
+      17.942
+    ],
+    "esik_hucre_aralik95": [
+      16.927,
+      17.573
+    ],
+    "esik_notu": "Olasılığın 0,5'i geçtiği kış minimumu (2013–2025 havuzlanmış); dayanma sınırı değil. Kayıtlı hücrelerin 5. yüzdeliğinden gelen 14,5 °C'lik eşik (esik_C) başka bir ölçü.",
+    "h4_olcut_sayisi_hedefi": "tuttu",
+    "h4_esik_hedefi": "tutmadı",
+    "h1_kis_yillik_ortalamadan_iyi": "desteklendi",
+    "h1_izoterm_15_15_5": "tutmadı",
+    "kiyi_tanimina_duyarli": false,
+    "durum": "güncel"
+  },
+  "h4_yil_yil_esik_sonradan": {
+    "not": "Yöntemde yoktu, sonradan eklendi; ana karar, eşik ve H-4/H1 sonuçları değişmez.",
+    "yillar": {
+      "2013": {
+        "esik_C": null,
+        "blok_aralik95": [
+          17.634,
+          17.634
+        ],
+        "bant_15_15_5": "bandın üstünde",
+        "gecerli": false
+      },
+      "2014": {
+        "esik_C": null,
+        "blok_aralik95": [
+          17.744,
+          18.051
+        ],
+        "bant_15_15_5": "bandın üstünde",
+        "gecerli": true
+      },
+      "2015": {
+        "esik_C": 17.357,
+        "blok_aralik95": [
+          17.356,
+          17.439
+        ],
+        "bant_15_15_5": "bandın üstünde",
+        "gecerli": false
+      },
+      "2016": {
+        "esik_C": 17.725,
+        "blok_aralik95": [
+          17.442,
+          17.993
+        ],
+        "bant_15_15_5": "bandın üstünde",
+        "gecerli": true
+      },
+      "2017": {
+        "esik_C": 16.858,
+        "blok_aralik95": [
+          16.509,
+          17.268
+        ],
+        "bant_15_15_5": "bandın üstünde",
+        "gecerli": true
+      },
+      "2018": {
+        "esik_C": 17.447,
+        "blok_aralik95": [
+          17.047,
+          17.957
+        ],
+        "bant_15_15_5": "bandın üstünde",
+        "gecerli": true
+      },
+      "2019": {
+        "esik_C": 16.651,
+        "blok_aralik95": [
+          16.335,
+          16.979
+        ],
+        "bant_15_15_5": "bandın üstünde",
+        "gecerli": true
+      },
+      "2020": {
+        "esik_C": 16.211,
+        "blok_aralik95": [
+          15.749,
+          16.795
+        ],
+        "bant_15_15_5": "bandın üstünde",
+        "gecerli": true
+      },
+      "2021": {
+        "esik_C": 16.253,
+        "blok_aralik95": [
+          15.425,
+          17.173
+        ],
+        "bant_15_15_5": "bantla örtüşüyor",
+        "gecerli": true
+      },
+      "2022": {
+        "esik_C": 15.419,
+        "blok_aralik95": [
+          14.782,
+          16.045
+        ],
+        "bant_15_15_5": "bandı içeriyor",
+        "gecerli": true
+      },
+      "2023": {
+        "esik_C": 16.085,
+        "blok_aralik95": [
+          15.107,
+          16.996
+        ],
+        "bant_15_15_5": "bantla örtüşüyor",
+        "gecerli": true
+      },
+      "2024": {
+        "esik_C": 16.646,
+        "blok_aralik95": [
+          15.802,
+          17.422
+        ],
+        "bant_15_15_5": "bandın üstünde",
+        "gecerli": true
+      },
+      "2025": {
+        "esik_C": 15.92,
+        "blok_aralik95": [
+          14.872,
+          16.903
+        ],
+        "bant_15_15_5": "bandı içeriyor",
+        "gecerli": true
+      }
+    },
+    "levant_uzakligi": {
+      "uzaklik": {
+        "karar": "en_iyi",
+        "en_iyi": "kis_min",
+        "kis_minus_yillik_delta_aic": 334.92
+      },
+      "uzaklik_yil": {
+        "karar": "en_iyi",
+        "en_iyi": "ay_ustu_16c",
+        "kis_minus_yillik_delta_aic": 300.48
+      }
+    }
+  }
+}

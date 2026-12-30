@@ -1,0 +1,832 @@
+{
+  "tasarim": "docs/analiz-model.md §5 (commit b178c5b)",
+  "degiskenler": [
+    "kis_min",
+    "agustos_ort",
+    "log_sig_nokta_50m",
+    "tuzluluk",
+    "log_klorofil"
+  ],
+  "bolumleme": 200,
+  "bootstrap_tekrar": 200,
+  "bootstrap_atilan": {
+    "rastgele_orman": 0,
+    "lojistik": 0
+  },
+  "tohum": 0,
+  "turkiye": {
+    "kiyi_hucresi": 83,
+    "marmara_hucresi": 15,
+    "kiyi_km_005": 3521.8,
+    "kiyi_km_005_marmarasiz": 2940.9,
+    "kiyi_km_010_kaba_maske": 3158.6,
+    "hucreye_baglanmayan_km": 138.0,
+    "deniz_km2": 42390.6,
+    "kara_parcalari_piksel": {
+      "anakara": 17822,
+      "Gökçeada": 6,
+      "Gelibolu güneyi": 20,
+      "Cunda (Alibey)": 1,
+      "Karaburun ucu": 10,
+      "Datça batı": 1,
+      "Datça doğu": 1,
+      "İstanbul (Avrupa yakası) 1": 9,
+      "İstanbul (Avrupa yakası) 2": 2
+    }
+  },
+  "egitim_en_buyuk": {
+    "kis_min": 17.874,
+    "agustos_ort": 30.151
+  },
+  "aralik_disi": {
+    "isinma_05": {
+      "turkiye": {
+        "kis_min": 18,
+        "agustos_ort": 9,
+        "herhangi": 25,
+        "hucre": 83
+      },
+      "turkiye_marmarasiz": {
+        "kis_min": 18,
+        "agustos_ort": 9,
+        "herhangi": 25,
+        "hucre": 68
+      },
+      "butun_kiyi": {
+        "kis_min": 47,
+        "agustos_ort": 16,
+        "herhangi": 58,
+        "hucre": 351
+      }
+    },
+    "isinma_10": {
+      "turkiye": {
+        "kis_min": 41,
+        "agustos_ort": 25,
+        "herhangi": 41,
+        "hucre": 83
+      },
+      "turkiye_marmarasiz": {
+        "kis_min": 41,
+        "agustos_ort": 25,
+        "herhangi": 41,
+        "hucre": 68
+      },
+      "butun_kiyi": {
+        "kis_min": 136,
+        "agustos_ort": 61,
+        "herhangi": 143,
+        "hucre": 351
+      }
+    }
+  },
+  "yalniz_kis_esigi": {
+    "esik": {
+      "esik_C": 17.213,
+      "turkiye": {
+        "bugun": {
+          "km": 1053.5,
+          "km2": 16009.6,
+          "hucre": 30
+        },
+        "isinma_05": {
+          "km": 1555.6,
+          "km2": 21445.6,
+          "hucre": 41
+        },
+        "isinma_10": {
+          "km": 1888.5,
+          "km2": 25038.3,
+          "hucre": 48
+        },
+        "yeni_isinma_05": {
+          "km": 502.0,
+          "km2": 5436.0,
+          "hucre": 11
+        },
+        "kayip_isinma_05": {
+          "km": 0.0,
+          "km2": 0.0,
+          "hucre": 0
+        },
+        "yeni_isinma_10": {
+          "km": 834.9,
+          "km2": 9028.7,
+          "hucre": 18
+        },
+        "kayip_isinma_10": {
+          "km": 0.0,
+          "km2": 0.0,
+          "hucre": 0
+        }
+      },
+      "turkiye_marmarasiz": {
+        "bugun": {
+          "km": 1053.5,
+          "km2": 16009.6,
+          "hucre": 30
+        },
+        "isinma_05": {
+          "km": 1555.6,
+          "km2": 21445.6,
+          "hucre": 41
+        },
+        "isinma_10": {
+          "km": 1888.5,
+          "km2": 25038.3,
+          "hucre": 48
+        },
+        "yeni_isinma_05": {
+          "km": 502.0,
+          "km2": 5436.0,
+          "hucre": 11
+        },
+        "kayip_isinma_05": {
+          "km": 0.0,
+          "km2": 0.0,
+          "hucre": 0
+        },
+        "yeni_isinma_10": {
+          "km": 834.9,
+          "km2": 9028.7,
+          "hucre": 18
+        },
+        "kayip_isinma_10": {
+          "km": 0.0,
+          "km2": 0.0,
+          "hucre": 0
+        }
+      }
+    },
+    "alt": {
+      "esik_C": 16.8,
+      "turkiye": {
+        "bugun": {
+          "km": 1555.6,
+          "km2": 21445.6,
+          "hucre": 41
+        },
+        "isinma_05": {
+          "km": 1696.3,
+          "km2": 22894.7,
+          "hucre": 44
+        },
+        "isinma_10": {
+          "km": 2053.6,
+          "km2": 26275.0,
+          "hucre": 51
+        },
+        "yeni_isinma_05": {
+          "km": 140.8,
+          "km2": 1449.1,
+          "hucre": 3
+        },
+        "kayip_isinma_05": {
+          "km": 0.0,
+          "km2": 0.0,
+          "hucre": 0
+        },
+        "yeni_isinma_10": {
+          "km": 498.1,
+          "km2": 4829.4,
+          "hucre": 10
+        },
+        "kayip_isinma_10": {
+          "km": 0.0,
+          "km2": 0.0,
+          "hucre": 0
+        }
+      },
+      "turkiye_marmarasiz": {
+        "bugun": {
+          "km": 1555.6,
+          "km2": 21445.6,
+          "hucre": 41
+        },
+        "isinma_05": {
+          "km": 1696.3,
+          "km2": 22894.7,
+          "hucre": 44
+        },
+        "isinma_10": {
+          "km": 2053.6,
+          "km2": 26275.0,
+          "hucre": 51
+        },
+        "yeni_isinma_05": {
+          "km": 140.8,
+          "km2": 1449.1,
+          "hucre": 3
+        },
+        "kayip_isinma_05": {
+          "km": 0.0,
+          "km2": 0.0,
+          "hucre": 0
+        },
+        "yeni_isinma_10": {
+          "km": 498.1,
+          "km2": 4829.4,
+          "hucre": 10
+        },
+        "kayip_isinma_10": {
+          "km": 0.0,
+          "km2": 0.0,
+          "hucre": 0
+        }
+      }
+    },
+    "ust": {
+      "esik_C": 17.942,
+      "turkiye": {
+        "bugun": {
+          "km": 0.0,
+          "km2": 0.0,
+          "hucre": 0
+        },
+        "isinma_05": {
+          "km": 483.6,
+          "km2": 7603.4,
+          "hucre": 14
+        },
+        "isinma_10": {
+          "km": 1555.6,
+          "km2": 21445.6,
+          "hucre": 41
+        },
+        "yeni_isinma_05": {
+          "km": 483.6,
+          "km2": 7603.4,
+          "hucre": 14
+        },
+        "kayip_isinma_05": {
+          "km": 0.0,
+          "km2": 0.0,
+          "hucre": 0
+        },
+        "yeni_isinma_10": {
+          "km": 1555.6,
+          "km2": 21445.6,
+          "hucre": 41
+        },
+        "kayip_isinma_10": {
+          "km": 0.0,
+          "km2": 0.0,
+          "hucre": 0
+        }
+      },
+      "turkiye_marmarasiz": {
+        "bugun": {
+          "km": 0.0,
+          "km2": 0.0,
+          "hucre": 0
+        },
+        "isinma_05": {
+          "km": 483.6,
+          "km2": 7603.4,
+          "hucre": 14
+        },
+        "isinma_10": {
+          "km": 1555.6,
+          "km2": 21445.6,
+          "hucre": 41
+        },
+        "yeni_isinma_05": {
+          "km": 483.6,
+          "km2": 7603.4,
+          "hucre": 14
+        },
+        "kayip_isinma_05": {
+          "km": 0.0,
+          "km2": 0.0,
+          "hucre": 0
+        },
+        "yeni_isinma_10": {
+          "km": 1555.6,
+          "km2": 21445.6,
+          "hucre": 41
+        },
+        "kayip_isinma_10": {
+          "km": 0.0,
+          "km2": 0.0,
+          "hucre": 0
+        }
+      }
+    }
+  },
+  "rastgele_orman": {
+    "turkiye": {
+      "bugun": {
+        "km": 1832.2,
+        "km_ga95": [
+          1351.1,
+          2430.0
+        ],
+        "km2": 23207.1,
+        "km2_ga95": [
+          16894.2,
+          29566.8
+        ],
+        "hucre": 45,
+        "yuzde_kiyi": 52.0,
+        "yuzde_kiyi_ga95": [
+          38.4,
+          69.0
+        ]
+      },
+      "isinma_05": {
+        "km": 1979.0,
+        "km_ga95": [
+          1228.2,
+          2525.7
+        ],
+        "km2": 24838.1,
+        "km2_ga95": [
+          15218.3,
+          30137.0
+        ],
+        "hucre": 48,
+        "yuzde_kiyi": 56.2,
+        "yuzde_kiyi_ga95": [
+          34.9,
+          71.7
+        ]
+      },
+      "isinma_10": {
+        "km": 2108.4,
+        "km_ga95": [
+          1208.8,
+          2525.7
+        ],
+        "km2": 25320.2,
+        "km2_ga95": [
+          13604.8,
+          30496.4
+        ],
+        "hucre": 49,
+        "yuzde_kiyi": 59.9,
+        "yuzde_kiyi_ga95": [
+          34.3,
+          71.7
+        ]
+      },
+      "yeni_isinma_05": {
+        "km": 146.8,
+        "km_ga95": [
+          0.0,
+          391.0
+        ],
+        "km2": 1631.0,
+        "km2_ga95": [
+          0.0,
+          3804.6
+        ],
+        "hucre": 3,
+        "yuzde_kiyi": 4.2,
+        "yuzde_kiyi_ga95": [
+          0.0,
+          11.1
+        ]
+      },
+      "kayip_isinma_05": {
+        "km": 0.0,
+        "km_ga95": [
+          0.0,
+          526.2
+        ],
+        "km2": 0.0,
+        "km2_ga95": [
+          0.0,
+          6939.2
+        ],
+        "hucre": 0,
+        "yuzde_kiyi": 0.0,
+        "yuzde_kiyi_ga95": [
+          0.0,
+          14.9
+        ]
+      },
+      "yeni_isinma_10": {
+        "km": 276.2,
+        "km_ga95": [
+          0.0,
+          475.2
+        ],
+        "km2": 2113.1,
+        "km2_ga95": [
+          0.0,
+          4427.9
+        ],
+        "hucre": 4,
+        "yuzde_kiyi": 7.8,
+        "yuzde_kiyi_ga95": [
+          0.0,
+          13.5
+        ]
+      },
+      "kayip_isinma_10": {
+        "km": 0.0,
+        "km_ga95": [
+          0.0,
+          661.7
+        ],
+        "km2": 0.0,
+        "km2_ga95": [
+          0.0,
+          8589.5
+        ],
+        "hucre": 0,
+        "yuzde_kiyi": 0.0,
+        "yuzde_kiyi_ga95": [
+          0.0,
+          18.8
+        ]
+      }
+    },
+    "turkiye_marmarasiz": {
+      "bugun": {
+        "km": 1832.2,
+        "km_ga95": [
+          1351.1,
+          2430.0
+        ],
+        "km2": 23207.1,
+        "km2_ga95": [
+          16571.4,
+          29566.8
+        ],
+        "hucre": 45,
+        "yuzde_kiyi": 62.3,
+        "yuzde_kiyi_ga95": [
+          45.9,
+          82.6
+        ]
+      },
+      "isinma_05": {
+        "km": 1979.0,
+        "km_ga95": [
+          1151.4,
+          2525.7
+        ],
+        "km2": 24838.1,
+        "km2_ga95": [
+          14422.9,
+          30137.0
+        ],
+        "hucre": 48,
+        "yuzde_kiyi": 67.3,
+        "yuzde_kiyi_ga95": [
+          39.2,
+          85.9
+        ]
+      },
+      "isinma_10": {
+        "km": 2108.4,
+        "km_ga95": [
+          1080.0,
+          2525.7
+        ],
+        "km2": 25320.2,
+        "km2_ga95": [
+          12140.1,
+          30496.4
+        ],
+        "hucre": 49,
+        "yuzde_kiyi": 71.7,
+        "yuzde_kiyi_ga95": [
+          36.7,
+          85.9
+        ]
+      },
+      "yeni_isinma_05": {
+        "km": 146.8,
+        "km_ga95": [
+          0.0,
+          391.0
+        ],
+        "km2": 1631.0,
+        "km2_ga95": [
+          0.0,
+          3804.6
+        ],
+        "hucre": 3,
+        "yuzde_kiyi": 5.0,
+        "yuzde_kiyi_ga95": [
+          0.0,
+          13.3
+        ]
+      },
+      "kayip_isinma_05": {
+        "km": 0.0,
+        "km_ga95": [
+          0.0,
+          526.2
+        ],
+        "km2": 0.0,
+        "km2_ga95": [
+          0.0,
+          6939.2
+        ],
+        "hucre": 0,
+        "yuzde_kiyi": 0.0,
+        "yuzde_kiyi_ga95": [
+          0.0,
+          17.9
+        ]
+      },
+      "yeni_isinma_10": {
+        "km": 276.2,
+        "km_ga95": [
+          0.0,
+          475.2
+        ],
+        "km2": 2113.1,
+        "km2_ga95": [
+          0.0,
+          4427.9
+        ],
+        "hucre": 4,
+        "yuzde_kiyi": 9.4,
+        "yuzde_kiyi_ga95": [
+          0.0,
+          16.2
+        ]
+      },
+      "kayip_isinma_10": {
+        "km": 0.0,
+        "km_ga95": [
+          0.0,
+          661.7
+        ],
+        "km2": 0.0,
+        "km2_ga95": [
+          0.0,
+          8589.5
+        ],
+        "hucre": 0,
+        "yuzde_kiyi": 0.0,
+        "yuzde_kiyi_ga95": [
+          0.0,
+          22.5
+        ]
+      }
+    }
+  },
+  "lojistik": {
+    "turkiye": {
+      "bugun": {
+        "km": 2490.5,
+        "km_ga95": [
+          1274.9,
+          2625.8
+        ],
+        "km2": 30943.3,
+        "km2_ga95": [
+          15169.8,
+          31938.8
+        ],
+        "hucre": 59,
+        "yuzde_kiyi": 70.7,
+        "yuzde_kiyi_ga95": [
+          36.2,
+          74.6
+        ]
+      },
+      "isinma_05": {
+        "km": 2573.6,
+        "km_ga95": [
+          1222.1,
+          2625.8
+        ],
+        "km2": 31335.7,
+        "km2_ga95": [
+          15714.4,
+          32271.0
+        ],
+        "hucre": 60,
+        "yuzde_kiyi": 73.1,
+        "yuzde_kiyi_ga95": [
+          34.7,
+          74.6
+        ]
+      },
+      "isinma_10": {
+        "km": 2573.6,
+        "km_ga95": [
+          1233.1,
+          2625.8
+        ],
+        "km2": 31335.7,
+        "km2_ga95": [
+          15711.7,
+          32271.0
+        ],
+        "hucre": 60,
+        "yuzde_kiyi": 73.1,
+        "yuzde_kiyi_ga95": [
+          35.0,
+          74.6
+        ]
+      },
+      "yeni_isinma_05": {
+        "km": 83.1,
+        "km_ga95": [
+          0.0,
+          324.9
+        ],
+        "km2": 392.3,
+        "km2_ga95": [
+          0.0,
+          3321.4
+        ],
+        "hucre": 1,
+        "yuzde_kiyi": 2.4,
+        "yuzde_kiyi_ga95": [
+          0.0,
+          9.2
+        ]
+      },
+      "kayip_isinma_05": {
+        "km": 0.0,
+        "km_ga95": [
+          0.0,
+          122.8
+        ],
+        "km2": 0.0,
+        "km2_ga95": [
+          0.0,
+          1459.6
+        ],
+        "hucre": 0,
+        "yuzde_kiyi": 0.0,
+        "yuzde_kiyi_ga95": [
+          0.0,
+          3.5
+        ]
+      },
+      "yeni_isinma_10": {
+        "km": 83.1,
+        "km_ga95": [
+          0.0,
+          531.2
+        ],
+        "km2": 392.3,
+        "km2_ga95": [
+          0.0,
+          5858.9
+        ],
+        "hucre": 1,
+        "yuzde_kiyi": 2.4,
+        "yuzde_kiyi_ga95": [
+          0.0,
+          15.1
+        ]
+      },
+      "kayip_isinma_10": {
+        "km": 0.0,
+        "km_ga95": [
+          0.0,
+          150.5
+        ],
+        "km2": 0.0,
+        "km2_ga95": [
+          0.0,
+          1987.8
+        ],
+        "hucre": 0,
+        "yuzde_kiyi": 0.0,
+        "yuzde_kiyi_ga95": [
+          0.0,
+          4.3
+        ]
+      }
+    },
+    "turkiye_marmarasiz": {
+      "bugun": {
+        "km": 2490.5,
+        "km_ga95": [
+          1274.9,
+          2625.8
+        ],
+        "km2": 30943.3,
+        "km2_ga95": [
+          15169.8,
+          31927.9
+        ],
+        "hucre": 59,
+        "yuzde_kiyi": 84.7,
+        "yuzde_kiyi_ga95": [
+          43.4,
+          89.3
+        ]
+      },
+      "isinma_05": {
+        "km": 2573.6,
+        "km_ga95": [
+          1222.1,
+          2625.8
+        ],
+        "km2": 31335.7,
+        "km2_ga95": [
+          15714.4,
+          32271.0
+        ],
+        "hucre": 60,
+        "yuzde_kiyi": 87.5,
+        "yuzde_kiyi_ga95": [
+          41.6,
+          89.3
+        ]
+      },
+      "isinma_10": {
+        "km": 2573.6,
+        "km_ga95": [
+          1233.1,
+          2625.8
+        ],
+        "km2": 31335.7,
+        "km2_ga95": [
+          15711.7,
+          32271.0
+        ],
+        "hucre": 60,
+        "yuzde_kiyi": 87.5,
+        "yuzde_kiyi_ga95": [
+          41.9,
+          89.3
+        ]
+      },
+      "yeni_isinma_05": {
+        "km": 83.1,
+        "km_ga95": [
+          0.0,
+          324.9
+        ],
+        "km2": 392.3,
+        "km2_ga95": [
+          0.0,
+          3321.4
+        ],
+        "hucre": 1,
+        "yuzde_kiyi": 2.8,
+        "yuzde_kiyi_ga95": [
+          0.0,
+          11.0
+        ]
+      },
+      "kayip_isinma_05": {
+        "km": 0.0,
+        "km_ga95": [
+          0.0,
+          122.8
+        ],
+        "km2": 0.0,
+        "km2_ga95": [
+          0.0,
+          1459.6
+        ],
+        "hucre": 0,
+        "yuzde_kiyi": 0.0,
+        "yuzde_kiyi_ga95": [
+          0.0,
+          4.2
+        ]
+      },
+      "yeni_isinma_10": {
+        "km": 83.1,
+        "km_ga95": [
+          0.0,
+          531.2
+        ],
+        "km2": 392.3,
+        "km2_ga95": [
+          0.0,
+          5858.9
+        ],
+        "hucre": 1,
+        "yuzde_kiyi": 2.8,
+        "yuzde_kiyi_ga95": [
+          0.0,
+          18.1
+        ]
+      },
+      "kayip_isinma_10": {
+        "km": 0.0,
+        "km_ga95": [
+          0.0,
+          150.5
+        ],
+        "km2": 0.0,
+        "km2_ga95": [
+          0.0,
+          1987.8
+        ],
+        "hucre": 0,
+        "yuzde_kiyi": 0.0,
+        "yuzde_kiyi_ga95": [
+          0.0,
+          5.1
+        ]
+      }
+    }
+  }
+}

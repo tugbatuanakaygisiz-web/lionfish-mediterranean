@@ -1,0 +1,57 @@
+kaynak,adim,elenen,kalan,isaretlenen
+TOPLAM,Ham kayıt (GBIF + OBIS + literatür),0,4420,0
+TOPLAM,Yokluk (absent) kaydı — ayrı dosyaya alındı,108,4312,0
+TOPLAM,Yayında P. volitans olarak bildirilmiş (Yürütücü kararıyla dahil),0,4312,0
+TOPLAM,Yılı eksik,2,4310,0
+TOPLAM,"Koordinat eksik veya (0,0)",0,4310,0
+TOPLAM,Çalışma alanı dışı,0,4310,0
+TOPLAM,Enlem = boylam (veri girişi hatası),0,4310,0
+TOPLAM,Konum belirsizliği > 10 km,66,4244,0
+TOPLAM,"Karada, denize > ~10 km uzak",70,4174,0
+TOPLAM,"Tekrar eden kayıt (aynı yıl, ~500 m, uyumlu tarih, aynı gün farklı gözlemci değil)",2056,2118,0
+TOPLAM,"Literatür kaydı GBIF/OBIS'te zaten var (aynı yıl, ≤ 5 km ya da belirsizlik, uyumlu tarih)",41,2077,0
+TOPLAM,Literatür kaydının GBIF/OBIS'te eşi var ama kayıt kaldı (eşi daha az hassas tarihli ya da elle eşleştirildi; H-1'e sayılmaz) — işaretlendi (silinmedi),0,2077,13
+TOPLAM,Bölgenin ilk yayımlanmış kaydından önce tarihlenmiş — işaretlendi (silinmedi),0,2077,12
+TOPLAM,Elle inceleme kararı (data/raw/elle_inceleme.csv) — işaretlendi (silinmedi),0,2077,4
+GBIF,Ham kayıt (GBIF + OBIS + literatür),0,1408,0
+GBIF,Yokluk (absent) kaydı — ayrı dosyaya alındı,108,1300,0
+GBIF,Yayında P. volitans olarak bildirilmiş (Yürütücü kararıyla dahil),0,1300,0
+GBIF,Yılı eksik,0,1300,0
+GBIF,"Koordinat eksik veya (0,0)",0,1300,0
+GBIF,Çalışma alanı dışı,0,1300,0
+GBIF,Enlem = boylam (veri girişi hatası),0,1300,0
+GBIF,Konum belirsizliği > 10 km,31,1269,0
+GBIF,"Karada, denize > ~10 km uzak",70,1199,0
+GBIF,"Tekrar eden kayıt (aynı yıl, ~500 m, uyumlu tarih, aynı gün farklı gözlemci değil)",334,865,0
+GBIF,"Literatür kaydı GBIF/OBIS'te zaten var (aynı yıl, ≤ 5 km ya da belirsizlik, uyumlu tarih)",0,865,0
+GBIF,Literatür kaydının GBIF/OBIS'te eşi var ama kayıt kaldı (eşi daha az hassas tarihli ya da elle eşleştirildi; H-1'e sayılmaz) — işaretlendi (silinmedi),0,865,0
+GBIF,Bölgenin ilk yayımlanmış kaydından önce tarihlenmiş — işaretlendi (silinmedi),0,865,0
+GBIF,Elle inceleme kararı (data/raw/elle_inceleme.csv) — işaretlendi (silinmedi),0,865,0
+OBIS,Ham kayıt (GBIF + OBIS + literatür),0,2926,0
+OBIS,Yokluk (absent) kaydı — ayrı dosyaya alındı,0,2926,0
+OBIS,Yayında P. volitans olarak bildirilmiş (Yürütücü kararıyla dahil),0,2926,0
+OBIS,Yılı eksik,0,2926,0
+OBIS,"Koordinat eksik veya (0,0)",0,2926,0
+OBIS,Çalışma alanı dışı,0,2926,0
+OBIS,Enlem = boylam (veri girişi hatası),0,2926,0
+OBIS,Konum belirsizliği > 10 km,27,2899,0
+OBIS,"Karada, denize > ~10 km uzak",0,2899,0
+OBIS,"Tekrar eden kayıt (aynı yıl, ~500 m, uyumlu tarih, aynı gün farklı gözlemci değil)",1722,1177,0
+OBIS,"Literatür kaydı GBIF/OBIS'te zaten var (aynı yıl, ≤ 5 km ya da belirsizlik, uyumlu tarih)",0,1177,0
+OBIS,Literatür kaydının GBIF/OBIS'te eşi var ama kayıt kaldı (eşi daha az hassas tarihli ya da elle eşleştirildi; H-1'e sayılmaz) — işaretlendi (silinmedi),0,1177,0
+OBIS,Bölgenin ilk yayımlanmış kaydından önce tarihlenmiş — işaretlendi (silinmedi),0,1177,12
+OBIS,Elle inceleme kararı (data/raw/elle_inceleme.csv) — işaretlendi (silinmedi),0,1177,4
+LITERATUR,Ham kayıt (GBIF + OBIS + literatür),0,86,0
+LITERATUR,Yokluk (absent) kaydı — ayrı dosyaya alındı,0,86,0
+LITERATUR,Yayında P. volitans olarak bildirilmiş (Yürütücü kararıyla dahil),0,86,0
+LITERATUR,Yılı eksik,2,84,0
+LITERATUR,"Koordinat eksik veya (0,0)",0,84,0
+LITERATUR,Çalışma alanı dışı,0,84,0
+LITERATUR,Enlem = boylam (veri girişi hatası),0,84,0
+LITERATUR,Konum belirsizliği > 10 km,8,76,0
+LITERATUR,"Karada, denize > ~10 km uzak",0,76,0
+LITERATUR,"Tekrar eden kayıt (aynı yıl, ~500 m, uyumlu tarih, aynı gün farklı gözlemci değil)",0,76,0
+LITERATUR,"Literatür kaydı GBIF/OBIS'te zaten var (aynı yıl, ≤ 5 km ya da belirsizlik, uyumlu tarih)",41,35,0
+LITERATUR,Literatür kaydının GBIF/OBIS'te eşi var ama kayıt kaldı (eşi daha az hassas tarihli ya da elle eşleştirildi; H-1'e sayılmaz) — işaretlendi (silinmedi),0,35,13
+LITERATUR,Bölgenin ilk yayımlanmış kaydından önce tarihlenmiş — işaretlendi (silinmedi),0,35,0
+LITERATUR,Elle inceleme kararı (data/raw/elle_inceleme.csv) — işaretlendi (silinmedi),0,35,0
