@@ -6,6 +6,8 @@ How fast is the invasive lionfish (*Pterois miles*) spreading through the Easter
 
 Developed by **Tuğba Tuana Kaygısız**. AI assistance was used in the code and analysis.
 
+**Live site and map:** https://tugbatuanakaygisiz-web.github.io/lionfish-mediterranean/site/en.html
+
 ![Northward spread of the invasion front (leading and established edge), 2010–2026](sekiller/en/2_yayilim_cephesi.png)
 
 **Interactive map:** open [`harita/index.html`](harita/index.html) in any browser (single file, works offline). A year slider shows each year's new records, earlier records and the two front lines.
@@ -65,7 +67,7 @@ Steps that removed nothing (missing coordinates, outside the area, latitude = lo
 | `data/` | Raw (frozen) and cleaned data, results (`sonuclar.json`); dictionary in `docs/veri-sozlugu.md` |
 | `harita/`, `sekiller/` | Interactive map; figures (English versions in `sekiller/en/`) |
 | `docs/` | Analysis notes, data sources, data dictionary (Turkish). Tags such as `#12` or `H5` are internal task and week numbers from the working period |
-| `simulasyon/`, `site-taslak/` | "Could it live here?" map; the project website |
+| `simulasyon/`, `site/` | "Could it live here?" map; the project website |
 | `tests/` | Unit tests |
 
 ## Reproduce

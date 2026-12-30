@@ -6,6 +6,8 @@
 
 Geliştiren: **Tuğba Tuana Kaygısız**. Kod ve analizde yapay zekâ desteği kullanıldı.
 
+**Canlı site ve harita:** https://tugbatuanakaygisiz-web.github.io/lionfish-mediterranean/
+
 ![İstila cephesinin kuzeye ilerleyişi (öncü ve yerleşik kenar), 2010–2026](sekiller/2_yayilim_cephesi.png)
 
 **Etkileşimli harita:** [`harita/index.html`](harita/index.html) dosyasını herhangi bir tarayıcıda açın (tek dosya, internetsiz çalışır). Yıl kaydırıcısı o yılın yeni kayıtlarını, önceki kayıtları ve iki cephe çizgisini gösterir.
@@ -65,7 +67,7 @@ Kayıt silmeyen adımlar (koordinat eksik, alan dışı, enlem = boylam, *P. vol
 | `data/` | Ham (dondurulmuş) ve temiz veri, sonuçlar (`sonuclar.json`); sözlük `docs/veri-sozlugu.md` |
 | `harita/`, `sekiller/` | Etkileşimli harita; şekiller |
 | `docs/` | Analiz notları, veri kaynakları, veri sözlüğü. `#12` ya da `H5` gibi işaretler çalışma sırasındaki iç iş ve hafta numaralarıdır |
-| `simulasyon/`, `site-taslak/` | "Burada yaşar mı?" haritası; araştırmanın sitesi |
+| `simulasyon/`, `site/` | "Burada yaşar mı?" haritası; araştırmanın sitesi |
 | `tests/` | Birim testleri |
 
 ## Çalıştırma
