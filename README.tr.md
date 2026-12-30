@@ -6,7 +6,7 @@
 
 Geliştiren: **Tuğba Tuana Kaygısız**. Kod ve analizde yapay zekâ desteği kullanıldı.
 
-**Canlı site ve harita:** https://tugbatuanakaygisiz-web.github.io/lionfish-mediterranean/
+**Canlı demo:** https://tugbatuanakaygisiz-web.github.io/lionfish-mediterranean/
 
 ![İstila cephesinin kuzeye ilerleyişi (öncü ve yerleşik kenar), 2010–2026](sekiller/2_yayilim_cephesi.png)
 
