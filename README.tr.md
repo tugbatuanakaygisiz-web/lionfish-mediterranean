@@ -14,13 +14,13 @@ Geliştiren: **Tuğba Tuana Kaygısız**. Kod ve analizde yapay zekâ desteği k
 
 ## Öne çıkan bulgular
 
-- **Temizlik önemli.** Ham kayıtların %47'si, aynı gözlemin veri tabanları arasındaki kopyasıydı; çoğu zaman tarih hassasiyeti farklı, koordinatlar birkaç yüz metre kaymış. Türün bölgesine ulaşmasından önceye tarihlenen 12 kayıt işaretlenip analiz dışında tutuldu; geri konunca öncü kenarın hızı 44,8'den 1,8 km/yıl'a düşüyor. Temiz kayıt 2.077, analize giren 2.065.
+- **Temizlik önemli.** Ham kayıtların %47'si, aynı gözlemin kopyasıydı, çoğu veri tabanları arasında; genellikle tarih hassasiyeti farklı, koordinatlar birkaç yüz metre kaymış. Türün bölgesine ulaşmasından önceye tarihlenen 12 kayıt işaretlenip analiz dışında tutuldu; geri konunca öncü kenarın hızı 44,8'den 1,8 km/yıl'a düşüyor. Temiz kayıt 2.077, analize giren 2.065.
 - **Tür 2013–2025'te kuzeye yılda yaklaşık 45 km ilerledi.** Öncü kenar (kayıtlı hücrelerin en kuzeydeki 5'inin ortalama enlemi) **44,8 km/yıl** (hücre bootstrap'i %95 aralık 34,9–50,1); yerleşik kenar (en az iki ayrı yılda kaydı olan hücrelerde aynısı) **44,9 km/yıl** (30,4–56,2). Kayıtların %78'i iki kaynaktan (ORMEF, iNaturalist) geldiği için veri seti düzeyindeki aralık geniş (26,3–49,0 ve 0,5–56,5).
 - **Hız gözlem miktarına duyarlı, ama gözlem artışının hızdaki payı bu veriyle ölçülemiyor.** Her yıldan en çok 20 kayıt alınınca hız öncüde 29,1, yerleşikte 15,9 km/yıl; kuzeye ilerleme her çaba düzeyinde var. Ama kayıt azaltmak hızı kendiliğinden de düşürüyor: çabanın sabit, gerçek cephenin yılda 45 km ilerlediği yapay bir seride yılda 20 kayıtla 29,7 çıkıyor. Bu sayılar "düzeltilmiş hız" **değildir**.
 - **Cephenin durup durmadığı söylenemiyor.** Öncü kenar 2021'den beri 40,2°K'de yatay; aynı yıllarda gözlem çabası da düştü. Kırılma anlamlı değil (permütasyon p = 0,69) ve testin gücü düşük (~%17).
 - **Kış minimumu, türün ulaştığı yerleri yıllık ortalamadan daha iyi açıklıyor** (ΔAIC 332; 16 °C üstü ay sayısı yakın rakip, ΔAIC 17). Ulaşma olasılığının 0,5'i geçtiği kış minimumu 17,2 °C (16,8–17,9). **Bu, balığın geçemediği bir sınır değildir**: 2013–2025 birlikte alındığı için yüksek, 2025'te 15,9 °C'ye iniyor. 14,5 °C de (kayıtlı kıyı hücrelerinde kış minimumunun 5. yüzdeliği) bir yerleşme sınırı değil: en soğuk kayıtlı kıyı hücresi 12,3 °C görüyor.
 - **Gözlem çabasına göre düzeltilmiş dağılım modeli AUC ≥ 0,75 hedefinin çevresinde (H-5).** İlk deneme 0,733 (rastgele orman, hedef-grup arka planı, 2°'lik mekânsal blok çapraz doğrulama). Tuzluluk ve klorofil eklenen, önceden yazılmış ikinci deneme 0,762 (bölümlemelerin %95'i 0,701–0,810); başka 20 bölümlemede 0,751, yani tutup tutmadığı bölümlemeye bağlı. Yalnız gözlem çabasını bilen bir model bile 0,718'e ulaşıyor.
-- **Isınma senaryoları ve H2.** Türkiye kıyısında uygun kıyı bugün 1.832 km, +1,0 °C'de 2.108 km; ama bootstrap'te net artış belirsiz (+102 km, %95 −424 – +385). H2 (Türkiye'de kayıt az, çünkü bakan az) önceden yazılan testte desteklenmedi (p = 0,40; 5 hücre, güç düşük).
+- **Isınma senaryoları ve H2.** Türkiye kıyısında uygun kıyı bugün 1.832 km, +1,0 °C'de 2.108 km; ama bootstrap'te net artış belirsiz (+102 km, %95 −424 – +385) ve sonuç modele çok bağlı (lojistik regresyon bugün için 2.491 km veriyor). H2 (Türkiye'de kayıt az, çünkü bakan az) önceden yazılan testte desteklenmedi (p = 0,40; 5 hücre, güç düşük).
 - **Temizleme adımları başka bir türde de çalışıyor.** Balon balığıyla (*Lagocephalus sceleratus*) küçük test hatasız çalıştı (500 → 361 kayıt; 30 kayıt tek tek kontrol edildi). Bu, o türün analizi değildir ([`docs/ikinci-tur-testi.md`](docs/ikinci-tur-testi.md)).
 - **Başka çalışmalarla karşılaştırma.** OBIS'in ayrı kurulmuş mpaeu modeli uygun kıyılarda bizimle yalnız kısmen uyuşuyor (κ 0,23; kuzey Ege'nin daha çoğunu uygun buluyor) ve ikisi de aynı OBIS/GBIF kayıtlarını kullandığı için bu bir doğrulama değil. ~45 km/yıl ile karşılaştırılacak, kuzeye km/yıl cinsinden yayımlanmış bir hız bulunamadı ([`docs/analiz-mpaeu.md`](docs/analiz-mpaeu.md), [`docs/literatur-karsilastirma.md`](docs/literatur-karsilastirma.md)).
 
@@ -106,6 +106,7 @@ pytest tests/
 
 ## Sınırlılıklar
 
+- "Önceden yazılan" testlerin tarihleri çalışma sırasındaki kapalı depodadır; bu depo geçmişsiz açıldığı için dışarıdan doğrulanamaz. Belgelerdeki commit numaraları da o depoya aittir.
 - Kayıtlar balığın nerede olduğu kadar insanların nereye baktığını da gösterir; temiz kayıtların %57'si tek bir derlemeden (ORMEF). Kayıt yok, tür yok demek değildir.
 - Tür hâlâ yayıldığı için model "henüz ulaşılmadı"yı "uygun değil" diye öğrenebilir; senaryolar iklim projeksiyonu değil, alt sınırdır.
 - Öncü kenar bir uç değer ölçüsü olduğu için yüzdelik bootstrap aralığı dar çıkabilir.

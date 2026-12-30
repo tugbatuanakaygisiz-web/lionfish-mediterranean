@@ -100,10 +100,10 @@ h2 em{font-style:italic;font-weight:400;color:var(--deniz)}
 .soru h3{font-size:34px;font-weight:300;line-height:1.1;margin:10px 0 auto;letter-spacing:-.01em}
 .soru p{margin:28px 0 0;font-size:15.5px}
 .soru p b{font-weight:600}
-.sayilar{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--yazi)}
+.sayilar{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--yazi)}
 .sayi{padding:26px 28px 6px 0}
 .sayi+.sayi{padding-left:28px;border-left:1px solid var(--cizgi)}
-.sayi b{display:block;font-size:48px;font-weight:300;line-height:1;color:var(--deniz);letter-spacing:-.02em}
+.sayi b{display:block;white-space:nowrap;font-size:48px;font-weight:300;line-height:1;color:var(--deniz);letter-spacing:-.02em}
 .sayi span{display:block;margin-top:14px;font-size:15px;color:var(--soluk)}
 .sinir{margin-top:56px;display:grid;grid-template-columns:220px 1fr;gap:32px;padding:30px 0 0;border-top:1px solid var(--cizgi)}
 .sinir h3{margin:0;font-size:20px;font-weight:600}
@@ -211,7 +211,7 @@ footer .kunye{margin:40px 0 0;font-size:12.5px;line-height:1.6;color:#a9c3d6}foo
   .sayilar{grid-template-columns:1fr 1fr}
   .sayi{padding:22px 14px 10px 0}.sayi+.sayi{padding-left:0;border-left:0}
   .sayi:nth-child(2n){padding-left:16px;border-left:1px solid var(--cizgi)}
-  .sayi:nth-child(n+3){border-top:1px solid var(--cizgi)}
+  .sayi:nth-child(n+3){grid-column:1/-1;border-top:1px solid var(--cizgi)}
   .sayi b{font-size:36px}
   .sinir{grid-template-columns:1fr;gap:14px}.sinir ul{columns:1}
   .harita-bolum{padding:64px 0}
@@ -277,7 +277,7 @@ footer .kunye{margin:40px 0 0;font-size:12.5px;line-height:1.6;color:#a9c3d6}foo
     <div class="sorular">
       <article class="soru"><small>Question 1</small><h3>How fast is it moving?</h3><p>Northward at <b>about 45 km a year</b> in 2013–2025. Since 2021 the leading edge (the northernmost points where the fish has been recorded) has stood still. But observations also fell in the same years, so I cannot say whether the fish has stopped.</p></article>
       <article class="soru"><small>Question 2</small><h3>Does winter temperature decide it?</h3><p>The lowest winter water temperature explains where the fish has arrived <b>better than the annual average</b>. But there is no limit: it has been recorded even on a coast where the water drops to 12.3 °C in winter.</p></article>
-      <article class="soru"><small>Question 3</small><h3>What if the sea warms?</h3><p>On the coast of Türkiye, coastline suitable for the fish is calculated at 1,832 km today and 2,108 km with 1 °C of warming. But this increase is <b>uncertain</b>; it is not a firm prediction.</p></article>
+      <article class="soru"><small>Question 3</small><h3>What if the sea warms?</h3><p>My model puts the coastline of Türkiye suitable for the fish at 1,832 km today and 2,108 km with 1 °C of warming. The increase is <b>uncertain</b>; another model gives 2,491 km even for today.</p></article>
     </div>
   </div>
 </section>
@@ -289,8 +289,7 @@ footer .kunye{margin:40px 0 0;font-size:12.5px;line-height:1.6;color:#a9c3d6}foo
     <div class="sayilar">
       <div class="sayi"><b>47%</b><span>of the raw records turned out to be duplicates: same year, roughly the same place, matching date.</span></div>
       <div class="sayi"><b>2,077</b><span>clean records remained (out of 4,420 raw records). I left out 12 records with doubtful dates; the analysis uses 2,065 records.</span></div>
-      <div class="sayi"><b>44.8 km</b><span>of northward spread per year, 2013–2025 (95% interval 34.9–50.1).</span></div>
-      <div class="sayi"><b>77%</b><span>The spread model gives a correct prediction for this share of the coasts observed in 2025. Saying “the fish is everywhere” would have scored 72%.</span></div>
+      <div class="sayi"><b>44.8 km</b><span>The northern edge of the records moved north by this much per year on average in 2013–2025. Two 95% intervals together span 26–50 km; a different way of calculating can fall outside it.</span></div>
     </div>
     <div class="sinir">
       <h3>What am I not saying?</h3>
@@ -381,7 +380,7 @@ footer .kunye{margin:40px 0 0;font-size:12.5px;line-height:1.6;color:#a9c3d6}foo
     <h2>An independent <em>data science</em> study</h2>
     <div class="hakkinda">
       <div>
-        <p>I am <b>Tuğba Tuana Kaygısız</b>, a Data Science and Analytics student. I carry out this study independently. I set the main tests before seeing the results, and I mark separately what I added later. I recorded every week in a report.</p>
+        <p>I am <b>Tuğba Tuana Kaygısız</b>, a Data Science and Analytics student. I carry out this study independently. I used AI assistance in the code and analysis. In the analysis notes I wrote which tests I planned from the start and which I added later.</p>
         <p>The code is open under the MIT license, and the derived data under their own licenses. If you spot an error, you can report it on GitHub.</p>
         <div class="dugmeler" style="margin-top:24px"><a class="dugme" href="https://github.com/tugbatuanakaygisiz-web/lionfish-mediterranean">Explore the code</a></div>
       </div>
