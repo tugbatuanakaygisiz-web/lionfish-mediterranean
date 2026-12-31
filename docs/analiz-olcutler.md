@@ -22,7 +22,7 @@ Bu bir **ilişki** ölçümüdür. Sıcaklığın yayılıma neden olduğu iddia
 
 ### Önceden verilen kararlar
 1. **Yıl aralığı: 2013–2025.**
-   - Gerekçe yayılımın tarihine dayanıyor, veriye değil (kaynaklar: `03_temizle.FIRST_RECORDS`). Tür 1991'de Levant'ta görüldü, sonra uzun süre Levant dışına yayılmadı. Levant dışında 2013'ten önce yalnız iki tek kayıt var: Gazipaşa 2004 (kişisel bildirim, örnekle belgelenmemiş) ve Kalimnos 2008 (Dimitriadis vd. 2020: "2014'e kadar yalnız Levant'ta, tek istisna Kalimnos 2008"). Kesintisiz yayılım Kıbrıs'ta, Şubat 2013'te başlıyor (Bariche vd. 2013; Kletou vd. 2016). Ardından Türkiye güney kıyısı 2014, Rodos ve güney Ege 2015, Girit 2015, orta Ege 2016–2018 geliyor.
+   - Gerekçe yayılımın tarihine dayanıyor, veriye değil (kaynaklar: `03_temizle.FIRST_RECORDS`). Tür 1991'de Levant'ta görüldü, sonra uzun süre Levant dışına yayılmadı. Yayınlarda Levant dışında 2013'ten önce iki tek kayıt anılıyor (veride ayrıca işaretlenmemiş iki kayıt daha var: Antalya 2005 ve Kaş 2009): Gazipaşa 2004 (kişisel bildirim, örnekle belgelenmemiş) ve Kalimnos 2008 (Dimitriadis vd. 2020: "2014'e kadar yalnız Levant'ta, tek istisna Kalimnos 2008"). Kesintisiz yayılım Kıbrıs'ta, Şubat 2013'te başlıyor (Bariche vd. 2013; Kletou vd. 2016). Ardından Türkiye güney kıyısı 2014, Rodos ve güney Ege 2015, Girit 2015, orta Ege 2016–2018 geliyor.
    - Yani 2013, yayılımın Levant dışına taşmaya başladığı yıl. Daha önceki yıllarda Levant dışındaki hücrelerin hepsi 0 olurdu. O zaman model sıcaklık farkını değil, "erken yıl"ı öğrenirdi.
    - Bitiş 2025, son tam yıl. 2026 her ölçütte dışarıda (yıl bitmedi; `yillik_ort` ve ay ölçütleri boş).
    - Duyarlılık: 1991–2025.
@@ -203,10 +203,3 @@ Tür Levant'tan yayıldı ve Levant aynı zamanda en sıcak kıyı. Bu yüzden s
 **17 °C neden dayanma sınırı değil?** 17 °C, balığın bir kıyıya ulaşmış olma ihtimalinin yarı yarıya olduğu sıcaklık. Bir yerde kayıt olmaması oranın çok soğuk olduğunu göstermez, balık oraya henüz varmamış ya da kimse görmemiş olabilir. Zaten daha soğuk kıyılarda da kayıt var.
 
 **Eşik yıllar içinde neden düşmüş olabilir?** Balık önce en sıcak kıyılara ulaştı, sonra kuzeydeki daha soğuk yerlere yayıldı. Kayıtların birikmesi ve o yılların kış sıcaklığı da etkilemiş olabilir; hangisinin ne kadar etkilediğini bu veriyle ayıramıyoruz.
-
-Yardımcı sorular:
-1. Kış minimumu yıllık ortalamadan açıkça daha iyi çıktı. Bunu kendi cümlenle nasıl söylerdin?
-2. 17 °C eşiği ile daha önce bulduğumuz 14,7 °C (5. yüzdelik) neden farklı? Hangisi "türün dayanabildiği sınır" sorusuna daha yakın?
-3. Kış minimumu ile "16 °C üstü ay sayısı" bazı analizlerde yer değiştiriyor. Sence ikisi aynı şeyi mi ölçüyor?
-4. H1'in 15–15,5 °C kısmı bu yöntemle tutmadı. Bunu raporda nasıl yazmak istersin?
-5. Eşik 2016'da 17,7 °C'den 2025'te 15,9 °C'ye iniyor, ama düz bir çizgide değil. Sence neden?

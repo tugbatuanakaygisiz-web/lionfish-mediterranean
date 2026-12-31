@@ -100,10 +100,10 @@ h2 em{font-style:italic;font-weight:400;color:var(--deniz)}
 .soru h3{font-size:34px;font-weight:300;line-height:1.1;margin:10px 0 auto;letter-spacing:-.01em}
 .soru p{margin:28px 0 0;font-size:15.5px}
 .soru p b{font-weight:600}
-.sayilar{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--yazi)}
+.sayilar{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--yazi)}
 .sayi{padding:26px 28px 6px 0}
 .sayi+.sayi{padding-left:28px;border-left:1px solid var(--cizgi)}
-.sayi b{display:block;font-size:48px;font-weight:300;line-height:1;color:var(--deniz);letter-spacing:-.02em}
+.sayi b{display:block;white-space:nowrap;font-size:48px;font-weight:300;line-height:1;color:var(--deniz);letter-spacing:-.02em}
 .sayi span{display:block;margin-top:14px;font-size:15px;color:var(--soluk)}
 .sinir{margin-top:56px;display:grid;grid-template-columns:220px 1fr;gap:32px;padding:30px 0 0;border-top:1px solid var(--cizgi)}
 .sinir h3{margin:0;font-size:20px;font-weight:600}
@@ -211,7 +211,7 @@ footer .kunye{margin:40px 0 0;font-size:12.5px;line-height:1.6;color:#a9c3d6}foo
   .sayilar{grid-template-columns:1fr 1fr}
   .sayi{padding:22px 14px 10px 0}.sayi+.sayi{padding-left:0;border-left:0}
   .sayi:nth-child(2n){padding-left:16px;border-left:1px solid var(--cizgi)}
-  .sayi:nth-child(n+3){border-top:1px solid var(--cizgi)}
+  .sayi:nth-child(n+3){grid-column:1/-1;border-top:1px solid var(--cizgi)}
   .sayi b{font-size:36px}
   .sinir{grid-template-columns:1fr;gap:14px}.sinir ul{columns:1}
   .harita-bolum{padding:64px 0}
@@ -277,7 +277,7 @@ footer .kunye{margin:40px 0 0;font-size:12.5px;line-height:1.6;color:#a9c3d6}foo
     <div class="sorular">
       <article class="soru"><small>Soru 1</small><h3>Ne hızla ilerliyor?</h3><p>2013–2025'te kuzeye <b>yılda yaklaşık 45 km</b>. 2021'den beri öncü kenar (balığın kaydedildiği en kuzey noktalar) yerinde sayıyor. Ama aynı yıllarda gözlem de azaldı; balığın durup durmadığını söyleyemiyorum.</p></article>
       <article class="soru"><small>Soru 2</small><h3>Kış sıcaklığı mı belirliyor?</h3><p>Kışın en düşük su sıcaklığı, balığın vardığı yerleri <b>yıllık ortalamadan daha iyi</b> açıklıyor. Ama bir sınır yok: kışın 12,3 °C'ye düşen bir kıyıda bile kaydı var.</p></article>
-      <article class="soru"><small>Soru 3</small><h3>Deniz ısınırsa ne olur?</h3><p>Türkiye kıyısında balığa uygun kıyı bugün 1.832 km, 1 °C ısınmada 2.108 km hesaplanıyor. Ancak bu artış <b>belirsiz</b>; kesin bir tahmin değil.</p></article>
+      <article class="soru"><small>Soru 3</small><h3>Deniz ısınırsa ne olur?</h3><p>Modelime göre Türkiye'de balığa uygun kıyı bugün 1.832 km, 1 °C ısınmada 2.108 km. Artış <b>kesin değil</b>; başka bir model bugün için bile 2.491 km buluyor.</p></article>
     </div>
   </div>
 </section>
@@ -289,8 +289,7 @@ footer .kunye{margin:40px 0 0;font-size:12.5px;line-height:1.6;color:#a9c3d6}foo
     <div class="sayilar">
       <div class="sayi"><b>%47</b><span>ham kayıtların bu kadarı tekrar çıktı: aynı yıl, yaklaşık aynı yer, uyumlu tarih.</span></div>
       <div class="sayi"><b>2.077</b><span>temiz kayıt kaldı (4.420 ham kayıttan). Tarihi şüpheli 12 kaydı analize almadım; analizde 2.065 kayıt var.</span></div>
-      <div class="sayi"><b>44,8 km</b><span>yılda kuzeye ilerleme, 2013–2025 (%95 aralık 34,9–50,1).</span></div>
-      <div class="sayi"><b>%77</b><span>Yayılma modeli, 2025'te gözlem yapılan kıyıların bu kadarında doğru tahmin veriyor. Her yerde balık var deseydim %72 tutardı.</span></div>
+      <div class="sayi"><b>44,8 km</b><span>Kayıtların kuzey ucu 2013–2025'te yılda ortalama bu kadar ilerledi. İki %95 aralık birlikte 26–50 km'yi kapsıyor; hesap biçimi değişince sonuç bunun dışına çıkabiliyor.</span></div>
     </div>
     <div class="sinir">
       <h3>Neyi söylemiyorum?</h3>
@@ -381,7 +380,7 @@ footer .kunye{margin:40px 0 0;font-size:12.5px;line-height:1.6;color:#a9c3d6}foo
     <h2>Bağımsız bir <em>veri bilimi</em> çalışması</h2>
     <div class="hakkinda">
       <div>
-        <p>Ben <b>Tuğba Tuana Kaygısız</b>, Veri Bilimi ve Analitiği öğrencisiyim. Bu çalışmayı bağımsız olarak yürütüyorum. Ana testleri sonuçları görmeden önce belirledim, sonradan eklediklerimi ayrıca belirttim. Her haftayı bir raporla kayda geçirdim.</p>
+        <p>Ben <b>Tuğba Tuana Kaygısız</b>, Veri Bilimi ve Analitiği öğrencisiyim. Bu çalışmayı bağımsız olarak yürütüyorum. Kod ve analizde yapay zekâ desteği kullandım. Hangi testleri baştan planladığımı, hangilerini sonradan eklediğimi analiz notlarında yazdım.</p>
         <p>Kod MIT lisansıyla, türetilen veriler kendi lisanslarıyla açık. Hata görürseniz GitHub'da bildirebilirsiniz.</p>
         <div class="dugmeler" style="margin-top:24px"><a class="dugme" href="https://github.com/tugbatuanakaygisiz-web/lionfish-mediterranean">Kodu incele</a></div>
       </div>
