@@ -10,7 +10,7 @@ Developed by **Tuğba Tuana Kaygısız**. AI assistance was used in the code and
 
 ![Northward spread of the invasion front (leading and established edge), 2010–2026](sekiller/en/2_yayilim_cephesi.png)
 
-**Interactive map:** open [`harita/index.html`](harita/index.html) in any browser (single file, works offline). A year slider shows each year's new records, earlier records and the two front lines.
+**Interactive map:** [open the live map](https://tugbatuanakaygisiz-web.github.io/lionfish-mediterranean/simulasyon/index.html?dil=en) to click any coast and try "could it live here?". A simpler offline version is in [`harita/index.html`](harita/index.html) (download and open in any browser); its year slider shows each year's new records, earlier records and the two front lines.
 
 ## Key findings
 
@@ -47,7 +47,7 @@ Steps that removed nothing (missing coordinates, outside the area, latitude = lo
 
 - **Grid:** 0.25° sea cells × year, 30–41°N, 22–37°E. Temperature comparisons and the model use coastal cells only (351 cells; `docs/analiz-kiyi-tanimi.md`).
 - **Front and rate (H-3):** leading and established edge as above; linear trend over a fixed year window (first year with 10 cells → last complete year, 2025). 95% percentile bootstrap (1,000 replicates, seed 0) over cells and over datasets; segmented regression with a permutation test for a break year (`scripts/yayilim.py`).
-- **Temperature measures (H-4):** winter minimum (lower of February and March), annual mean, August mean, months above 14/15/16 °C; one logistic regression per measure on coastal cell × year, compared by AIC; block bootstrap for the threshold (`scripts/olcutler.py`). Written before the results.
+- **Temperature measures (H-4):** winter minimum (lower of February and March), annual mean, August mean, months above 14/15/16 °C; one logistic regression per measure on coastal cell × year, compared by AIC; block bootstrap for the threshold (`scripts/olcutler.py`). Planned in advance.
 - **Model (H-5):** target-group background (19 coastal fish recorded in the same datasets), MaxEnt equivalent, random forest and logistic regression; 2° spatial block cross-validation over 200 random fold assignments (`scripts/model.py`).
 - **SST:** NOAA Coral Reef Watch CoralTemp v3.1, monthly, 5 km.
 
