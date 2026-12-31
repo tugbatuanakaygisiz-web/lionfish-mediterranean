@@ -10,7 +10,7 @@ Geliştiren: **Tuğba Tuana Kaygısız**. Kod ve analizde yapay zekâ desteği k
 
 ![İstila cephesinin kuzeye ilerleyişi (öncü ve yerleşik kenar), 2010–2026](sekiller/2_yayilim_cephesi.png)
 
-**Etkileşimli harita:** [`harita/index.html`](harita/index.html) dosyasını herhangi bir tarayıcıda açın (tek dosya, internetsiz çalışır). Yıl kaydırıcısı o yılın yeni kayıtlarını, önceki kayıtları ve iki cephe çizgisini gösterir.
+**Etkileşimli harita:** [Canlı haritayı açın](https://tugbatuanakaygisiz-web.github.io/lionfish-mediterranean/simulasyon/index.html), bir kıyıya tıklayıp "burada yaşar mı?" sorusunu deneyin. Daha sade, internetsiz çalışan sürümü [`harita/index.html`](harita/index.html) dosyasında (indirip tarayıcıda açın); onun yıl kaydırıcısı o yılın yeni kayıtlarını, önceki kayıtları ve iki cephe çizgisini gösterir.
 
 ## Öne çıkan bulgular
 
@@ -19,8 +19,8 @@ Geliştiren: **Tuğba Tuana Kaygısız**. Kod ve analizde yapay zekâ desteği k
 - **Hız gözlem miktarına duyarlı, ama gözlem artışının hızdaki payı bu veriyle ölçülemiyor.** Her yıldan en çok 20 kayıt alınınca hız öncüde 29,1, yerleşikte 15,9 km/yıl; kuzeye ilerleme her çaba düzeyinde var. Ama kayıt azaltmak hızı kendiliğinden de düşürüyor: çabanın sabit, gerçek cephenin yılda 45 km ilerlediği yapay bir seride yılda 20 kayıtla 29,7 çıkıyor. Bu sayılar "düzeltilmiş hız" **değildir**.
 - **Cephenin durup durmadığı söylenemiyor.** Öncü kenar 2021'den beri 40,2°K'de yatay; aynı yıllarda gözlem çabası da düştü. Kırılma anlamlı değil (permütasyon p = 0,69) ve testin gücü düşük (~%17).
 - **Kış minimumu, türün ulaştığı yerleri yıllık ortalamadan daha iyi açıklıyor** (ΔAIC 332; 16 °C üstü ay sayısı yakın rakip, ΔAIC 17). Ulaşma olasılığının 0,5'i geçtiği kış minimumu 17,2 °C (16,8–17,9). **Bu, balığın geçemediği bir sınır değildir**: 2013–2025 birlikte alındığı için yüksek, 2025'te 15,9 °C'ye iniyor. 14,5 °C de (kayıtlı kıyı hücrelerinde kış minimumunun 5. yüzdeliği) bir yerleşme sınırı değil: en soğuk kayıtlı kıyı hücresi 12,3 °C görüyor.
-- **Gözlem çabasına göre düzeltilmiş dağılım modeli AUC ≥ 0,75 hedefinin çevresinde (H-5).** İlk deneme 0,733 (rastgele orman, hedef-grup arka planı, 2°'lik mekânsal blok çapraz doğrulama). Tuzluluk ve klorofil eklenen, önceden yazılmış ikinci deneme 0,762 (bölümlemelerin %95'i 0,701–0,810); başka 20 bölümlemede 0,751, yani tutup tutmadığı bölümlemeye bağlı. Yalnız gözlem çabasını bilen bir model bile 0,718'e ulaşıyor.
-- **Isınma senaryoları ve H2.** Türkiye kıyısında uygun kıyı bugün 1.832 km, +1,0 °C'de 2.108 km; ama bootstrap'te net artış belirsiz (+102 km, %95 −424 – +385) ve sonuç modele çok bağlı (lojistik regresyon bugün için 2.491 km veriyor). H2 (Türkiye'de kayıt az, çünkü bakan az) önceden yazılan testte desteklenmedi (p = 0,40; 5 hücre, güç düşük).
+- **Gözlem çabasına göre düzeltilmiş dağılım modeli AUC ≥ 0,75 hedefinin çevresinde (H-5).** İlk deneme 0,733 (rastgele orman, hedef-grup arka planı, 2°'lik mekânsal blok çapraz doğrulama). Tuzluluk ve klorofil eklenen, önceden planlanan ikinci deneme 0,762 (bölümlemelerin %95'i 0,701–0,810); başka 20 bölümlemede 0,751, yani tutup tutmadığı bölümlemeye bağlı. Yalnız gözlem çabasını bilen bir model bile 0,718'e ulaşıyor.
+- **Isınma senaryoları ve H2.** Türkiye kıyısında uygun kıyı bugün 1.832 km, +1,0 °C'de 2.108 km; ama bootstrap'te net artış belirsiz (+102 km, %95 −424 – +385) ve sonuç modele çok bağlı (lojistik regresyon bugün için 2.491 km veriyor). H2 (Türkiye'de kayıt az, çünkü bakan az) önceden planlanan testte desteklenmedi (p = 0,40; 5 hücre, güç düşük).
 - **Temizleme adımları başka bir türde de çalışıyor.** Balon balığıyla (*Lagocephalus sceleratus*) küçük test hatasız çalıştı (500 → 361 kayıt; 30 kayıt tek tek kontrol edildi). Bu, o türün analizi değildir ([`docs/ikinci-tur-testi.md`](docs/ikinci-tur-testi.md)).
 - **Başka çalışmalarla karşılaştırma.** OBIS'in ayrı kurulmuş mpaeu modeli uygun kıyılarda bizimle yalnız kısmen uyuşuyor (κ 0,23; kuzey Ege'nin daha çoğunu uygun buluyor) ve ikisi de aynı OBIS/GBIF kayıtlarını kullandığı için bu bir doğrulama değil. ~45 km/yıl ile karşılaştırılacak, kuzeye km/yıl cinsinden yayımlanmış bir hız bulunamadı ([`docs/analiz-mpaeu.md`](docs/analiz-mpaeu.md), [`docs/literatur-karsilastirma.md`](docs/literatur-karsilastirma.md)).
 
@@ -47,7 +47,7 @@ Kayıt silmeyen adımlar (koordinat eksik, alan dışı, enlem = boylam, *P. vol
 
 - **Izgara:** 0,25°'lik deniz hücresi × yıl, 30–41°K, 22–37°D. Sıcaklık karşılaştırmaları ve model yalnız kıyı hücrelerinde (351 hücre; `docs/analiz-kiyi-tanimi.md`).
 - **Cephe ve hız (H-3):** öncü ve yerleşik kenar yukarıdaki gibi; sabit kuralla seçilen yıl penceresinde doğrusal eğilim (hücre sayısının ilk kez 10'a ulaştığı yıl → son tam yıl, 2025). Hücreler ve veri setleri üzerinden %95 yüzdelik bootstrap (1.000 tekrar, tohum 0); kırılma yılı için parçalı regresyon ve permütasyon testi (`scripts/yayilim.py`).
-- **Sıcaklık ölçütleri (H-4):** kış minimumu (Şubat ve Mart'ın düşüğü), yıllık ortalama, Ağustos ortalaması, 14/15/16 °C üstü ay sayısı; kıyı hücresi × yıl tablosunda her ölçüt için ayrı lojistik regresyon, AIC ile karşılaştırma; eşik için blok bootstrap (`scripts/olcutler.py`). Yöntem sonuçlardan önce yazıldı.
+- **Sıcaklık ölçütleri (H-4):** kış minimumu (Şubat ve Mart'ın düşüğü), yıllık ortalama, Ağustos ortalaması, 14/15/16 °C üstü ay sayısı; kıyı hücresi × yıl tablosunda her ölçüt için ayrı lojistik regresyon, AIC ile karşılaştırma; eşik için blok bootstrap (`scripts/olcutler.py`). Yöntem önceden planlandı.
 - **Model (H-5):** hedef-grup arka planı (aynı veri setlerinde kaydedilen 19 kıyı balığı), MaxEnt eşdeğeri, rastgele orman ve lojistik regresyon; 2°'lik mekânsal bloklarla 200 rastgele bölümlemede çapraz doğrulama (`scripts/model.py`).
 - **DYS:** NOAA Coral Reef Watch CoralTemp v3.1, aylık, 5 km.
 
@@ -106,7 +106,7 @@ pytest tests/
 
 ## Sınırlılıklar
 
-- "Önceden yazılan" testlerin tarihleri çalışma sırasındaki kapalı depodadır; bu depo geçmişsiz açıldığı için dışarıdan doğrulanamaz. Belgelerdeki commit numaraları da o depoya aittir.
+- "Önceden planlanan" testlerin tarihleri çalışma sırasındaki kapalı depodadır; bu depo geçmişsiz açıldığı için dışarıdan doğrulanamaz. Belgelerdeki commit numaraları da o depoya aittir.
 - Kayıtlar balığın nerede olduğu kadar insanların nereye baktığını da gösterir; temiz kayıtların %57'si tek bir derlemeden (ORMEF). Kayıt yok, tür yok demek değildir.
 - Tür hâlâ yayıldığı için model "henüz ulaşılmadı"yı "uygun değil" diye öğrenebilir; senaryolar iklim projeksiyonu değil, alt sınırdır.
 - Öncü kenar bir uç değer ölçüsü olduğu için yüzdelik bootstrap aralığı dar çıkabilir.
