@@ -4,7 +4,7 @@ Genel kurallar: UTF-8 · ayraç virgül · ondalık nokta · tarih `yyyy-mm-dd` 
 koordinatlar WGS84 ondalık derece · çalışma alanı 30–41°K, 22–37°D.
 
 ## `data/temiz_kayitlar.csv` — temizlenmiş varlık kayıtları (2.077 satır: GBIF 865 · OBIS 1.177 · literatür 35; ORMEF yalnız OBIS sürümünden, #82)
-Üreten: `scripts/03_temizle.py`. K2'den (#58) beri bazı kayıtlar silinmez, işaretlenir: `ilk_kayittan_once` (12 kayıt), `elle_inceleme` (6 kayıt) ve `veritabaninda_esi` (13 literatür kaydı; #39). Analiz bu işaretleri kendisi süzer (Karar 3, K3).
+Üreten: `scripts/03_temizle.py`. K2'den (#58) beri bazı kayıtlar silinmez, işaretlenir: `ilk_kayittan_once` (12 kayıt), `elle_inceleme` (6 karar; temiz veride 4 kayıt) ve `veritabaninda_esi` (13 literatür kaydı; #39). Analiz bu işaretleri kendisi süzer (Karar 3, K3).
 
 | Alan | Tip | Kural/Aralık | Örnek |
 |---|---|---|---|

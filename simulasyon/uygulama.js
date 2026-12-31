@@ -156,9 +156,11 @@ function km(a, b, c, d) {
   const r = Math.PI / 180, x = (d - b) * r * Math.cos((a + c) / 2 * r), y = (c - a) * r;
   return Math.hypot(x, y) * 6371;
 }
-function yerAdi(la, lo) {
+/* kisa: cümlede zaten bir uzaklık varsa şehre olan km yazılmaz. */
+function yerAdi(la, lo, kisa) {
   const [ad, m] = SEHIR.map((s) => [s[0], km(la, lo, s[1], s[2])]).sort((x, y) => x[1] - y[1])[0];
-  return m <= 15 ? D(`${ad} çevresi`, `Around ${ad}`) : m <= 90 ? D(`${ad} yakını (${Math.round(m)} km)`, `Near ${ad} (${Math.round(m)} km)`) : D(`En yakın şehir ${ad} (${Math.round(m)} km)`, `Nearest city ${ad} (${Math.round(m)} km)`);
+  const ek = kisa ? "" : ` (${Math.round(m)} km)`;
+  return m <= 15 ? D(`${ad} çevresi`, `Around ${ad}`) : m <= 90 ? D(`${ad} yakını${ek}`, `Near ${ad}${ek}`) : D(`En yakın şehir ${ad}${ek}`, `Nearest city ${ad}${ek}`);
 }
 function tarihYaz(t) {
   const p = t.split("-");
@@ -194,18 +196,20 @@ function puanYaz(d) {
     <p>${[arti && D(`${fark ? "Bugün puanı" : "Puanı"} en çok artıran: ${arti}.`, `${fark ? "What raises today's score most" : "What raises the score most"}: ${arti}.`), eksi && D(`En çok düşüren: ${eksi}.`, `What lowers it most: ${eksi}.`)].filter(Boolean).join(" ")}</p>
     <p class="soluk">${D('25 km\'lik kıyı parçasının puanı. Bütün nedenler için "Balık koy"a basın.', 'Score of the 25 km stretch of coast. For all the reasons, press "Place a fish".')}</p>`);
 }
+/* Türkiye'nin güney kıyısında 2014'ten eski kayıtlar: örnekle belgelenmiş ilk kayıt 2014 (docs/veri-kaynaklari.md). */
+const belgesizErken = (x) => x[2] < 2014 && x[0] >= 36 && x[0] <= 37.5 && x[1] >= 28.5 && x[1] <= 36.3;
 /* Bu yerin ilk kaydından önceki yıllarda, en yakın nerede görülmüş? */
 function onceYaz(d, k) {
   const yakini = (l) => l.map((x) => [km(d.la, d.lo, x[0], x[1]), x]).sort((a, b) => a[0] - b[0])[0];
   if (!k.length) {
     const [m, x] = yakini(VERI.kayit);
-    return bolum(`<h3>${D("En yakın nerede görülmüş?", "Where was it seen nearest?")}</h3><p><b>${say(Math.max(1, Math.round(m)))} km</b> ${D("ötede", "away")}: ${yerAdi(x[0], x[1])}, ${tarihYaz(x[3])}.</p>`);
+    return bolum(`<h3>${D("En yakın nerede görülmüş?", "Where was it seen nearest?")}</h3><p><b>${say(Math.max(1, Math.round(m)))} km</b> ${D("ötede", "away")}: ${yerAdi(x[0], x[1], true)}, ${tarihYaz(x[3])}.</p>`);
   }
   const ilk = Math.min(...k.map((x) => x[2])), once = VERI.kayit.filter((x) => x[2] < ilk);
   if (!once.length) return bolum(`<h3>${D("İlk ne zaman bildirilmiş?", "When was it first reported?")}</h3><p>${D("Haritadaki en eski kayıt burada", "The oldest record on the map is here")}: <b>${ilk}</b>.</p>`);
   const [m, x] = yakini(once);
-  return bolum(`<h3>${D("İlk ne zaman bildirilmiş?", "When was it first reported?")}</h3><p>${D(`Burada ilk kez <b>${ilk}</b> yılında bildirilmiş.`, `First reported here in <b>${ilk}</b>.`)}</p>
-    <p>${D("Daha önce görüldüğü en yakın yer", "The nearest place it had been seen before is")} <b>${say(Math.max(1, Math.round(m)))} km</b> ${D("ötede", "away")}: ${yerAdi(x[0], x[1])}, ${x[2]}.</p>
+  return bolum(`<h3>${D("İlk ne zaman bildirilmiş?", "When was it first reported?")}</h3><p>${D(`Burada ilk kez <b>${ilk}</b> yılında bildirilmiş.`, `First reported here in <b>${ilk}</b>.`)}${k.some((x) => x[2] === ilk && belgesizErken(x)) ? D(" Bu tarih kesin değil: Türkiye'de örnekle belgelenen ilk aslan balığı 2014'te.", " This date is not certain: the first lionfish documented with a specimen in Türkiye is from 2014.") : ""}</p>
+    <p>${D("Daha önce görüldüğü en yakın yer", "The nearest place it had been seen before is")} <b>${say(Math.max(1, Math.round(m)))} km</b> ${D("ötede", "away")}: ${yerAdi(x[0], x[1], true)}, ${x[2]}.</p>
     <p class="soluk">${D("Kayıt tarihi, birinin gördüğü tarihtir. Balık daha önce gelmiş olabilir.", "The record date is when someone saw it. The fish may have arrived earlier.")}</p>`);
 }
 function cubuklar(baslik, deger, etiket, uclar) {
@@ -519,7 +523,7 @@ function senaryoYaz() {
     const disi = say_((h) => h[9][adim()]);
     if (fark) kare = VERI.hucre.map((h) => [h, tur(h[4], uygunAl(h)), h[9][adim()]]).filter((x) => x[1]);
     yazi = D(`<p>${VERI.hucre.length} kıyı parçasının <b>${say_(uygunAl)}</b> tanesi balığa uygun${fark ? `. Bugün ${say_((h) => h[4])}` : ""}.</p>`, `<p><b>${say_(uygunAl)}</b> of ${VERI.hucre.length} coastal cells are suitable for the fish${fark ? `. Today: ${say_((h) => h[4])}` : ""}.</p>`)
-      + (fark ? D(`<p><b class="yeni">${say2("yeni")}</b> yer yeni uygun oluyor, <b class="kayip">${say2("kayip")}</b> yer artık uygun olmuyor.</p><p class="soluk">Bu bir ihtimal, kesin değil. ${disi} yerde su, modelin bugüne kadar görmediği kadar ${fark > 0 ? "sıcak" : "soğuk"} oluyor.</p>`, `<p><b class="yeni">${say2("yeni")}</b> places become newly suitable, <b class="kayip">${say2("kayip")}</b> places are no longer suitable.</p><p class="soluk">This is a possibility, not a certainty. In ${disi} places the water becomes ${fark > 0 ? "warmer" : "colder"} than anything the model has seen so far.</p>`)
+      + (fark ? D(`<p><b class="yeni">${say2("yeni")}</b> yer yeni uygun oluyor, <b class="kayip">${say2("kayip")}</b> yer artık uygun olmuyor.</p><p class="soluk">Bu bir ihtimal, kesin değil. Model "ne kadar sıcak, o kadar uygun" diye düz bir kural izlemiyor; bu yüzden bazı yerlerde sonuç beklenenin tersine çıkabiliyor. ${disi} yerde su, modelin bugüne kadar görmediği kadar ${fark > 0 ? "sıcak" : "soğuk"} oluyor.</p>`, `<p><b class="yeni">${say2("yeni")}</b> places become newly suitable, <b class="kayip">${say2("kayip")}</b> places are no longer suitable.</p><p class="soluk">This is a possibility, not a certainty. The model does not follow a simple “warmer means more suitable” rule, so some places can change the opposite way to what you would expect. In ${disi} places the water becomes ${fark > 0 ? "warmer" : "colder"} than anything the model has seen so far.</p>`)
         : `<p class="soluk">${D("Denizi ısıtmak için sürgüyü sağa, soğutmak için sola çekin. Haritada bir yer açıksa o kıyının uygunluk puanı da değişir.", "Drag the slider right to warm the sea, left to cool it. If a place is open on the map, that coast's suitability score changes too.")}</p>`);
   } else if (yil <= SON_YIL) {
     kare = VERI.hucre.map((h) => [h, tur(oldu(h[10][0]), oldu(h[10][1])), h[10][2] ? 0 : 1]).filter((x) => x[1]);

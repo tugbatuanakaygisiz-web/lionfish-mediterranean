@@ -159,7 +159,7 @@ Tabloda olmayan 19 yayında künye PDF'le birebir aynı. #5'in sayı numarası (
 Kayıtlar: `data/raw/literatur_kayitlari.csv` (30 kayıt, 16 yayın). Her satırda bilginin PDF'teki yeri (`yayindaki_yer`) var.
 - Önce A bölümünde PDF'i elde olan yayınlar işlendi. Öncelikli derlemelerden #42 (Bilge vd. 2017) ve #53 (Akçalı 2026)'nın PDF'i yerelde yok; H3'e (#8) kaldı.
 - Yalnız yayının **kendi** gözlemleri alındı. Başka yayından aktarılan kayıtlar (ör. #2 ve #3'ün tekrar ettiği Kaleköy 2014 kaydı) kendi kaynağından bir kez girildi.
-- **Tarih çelişkisi:** Gazipaşa gözlemini #2 "Mayıs 2004", aynı ilk yazarın #3'ü "Mayıs 2014" diye veriyor. 2004, Türkiye'nin ilk kaydından (2014) on yıl önce olduğundan #3'teki 2014 alındı; not sütununda yazıyor.
+- **Tarih çelişkisi:** Gazipaşa gözlemini #2 "Mayıs 2004", aynı ilk yazarın #3'ü "Mayıs 2014" diye veriyor. 2004, Türkiye'nin ilk kaydından (2014) on yıl önce olduğundan #3'teki 2014 alındı; not sütununda yazıyor. Temizlikteki bölge eşiği ise bilerek 2004: orada kural "yayında geçen en erken gözlem" (gerekçe ve 2014 seçilseydi ne değişirdi: `docs/veri-kaynaklari.md`).
 - **Koordinat–yer adı uyuşmazlığı:** #4'ün "Ovacık" kaydının koordinatı Kızkalesi (Erdemli) açıklarına düşüyor; koordinat aynen alındı, yer adıyla uyumu kontrol edilecek.
 - #8 ve #9 yalnız tarih aralığı ve körfez adı veriyor (tek tarih ya da istasyon yok): tarih boş, belirsizlik 30 km. Bu iki satır hatta "Yılı eksik" adımında elenir.
 - *P. volitans* bildirimi `volitans_bildirimi = TRUE` ile işaretli: #3 (1 kayıt), #4 (2), #5 (1), #9 (1, karışık örnek). #59'un PDF'i yerelde yok. Yürütücü kararıyla analize alınıyor (bkz. ¹).
