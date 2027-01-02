@@ -177,3 +177,45 @@ def test_klavyeyle_yer_secme():
     assert 'el.setAttribute("aria-hidden", "true")' in js
     assert 'id="nisan"' in html and 'id="duyuru" class="gizli" aria-live="polite"' in html
     assert "body:has(.maplibregl-canvas:focus-visible) #nisan{display:block}" in css
+
+
+KIBRIS_JS = """
+const EN = process.argv.at(-1) === "en", D = (tr, en) => (EN ? en : tr);
+%s
+const f = (hab, comp) => ({ features: [{ properties: { hab_type: hab, comp } }] });
+console.log(JSON.stringify({
+  ici: kibrista(34.96, 34.08), kuzey: kibrista(35.3, 33.3), girit: kibrista(35.3, 25.0),
+  kaya: kibrisZeminYaz(f("1170", "1")), karisik: kibrisZeminYaz(f("1170", "0.3")),
+  cayir: kibrisZeminYaz(f("1120", "1")), yok: kibrisZeminYaz(f("Na", "1")), diger: kibrisZeminYaz(f("1160", "1")),
+  bos: kibrisZeminYaz({ features: [] }), bozuk: kibrisZeminYaz(null),
+  adres: kibrisAdres(34.96, 34.08),
+}));
+"""
+
+
+def _kibris(dil):
+    """Kıbrıs zemin haritası satırının saf kısmı node ile çalıştırılır (sunucuya gidilmez)."""
+    import shutil
+    import subprocess
+    if not shutil.which("node"):
+        pytest.skip("node yok")
+    kod = (ROOT / "simulasyon" / "uygulama.js").read_text(encoding="utf-8")
+    blok = re.search(r"KIBRIS-ZEMIN-BAS.*?\*/\n(.*?)/\* KIBRIS-ZEMIN-SON", kod, re.S).group(1)
+    c = subprocess.run(["node", "-e", KIBRIS_JS % blok, "--", dil], capture_output=True, text=True, encoding="utf-8", check=True)
+    return json.loads(c.stdout)
+
+
+def test_kibris_zemin_haritasi():
+    """Satır yalnız haritanın kapsadığı kutuda çıkar; sınıf adları iki dilde; haritada olmayan yer ve bozuk yanıt hata vermez."""
+    tr, en = _kibris("tr"), _kibris("en")
+    assert tr["ici"] and not tr["kuzey"] and not tr["girit"]
+    assert tr["kaya"] == "kayalık resif" and en["kaya"] == "rocky reef"
+    assert tr["karisik"] == "kayalık resif, karedeki payı yaklaşık %30" and en["karisik"] == "rocky reef, about 30% of the cell"
+    assert "Posidonia" in tr["cayir"] and "seagrass" in en["cayir"]
+    assert "değil" in tr["yok"] and "not one of" in en["yok"]
+    assert "1160" in tr["diger"] and "1160" in en["diger"]
+    assert tr["bos"] == tr["bozuk"] == "bu noktada harita yok" and en["bos"] == "not mapped at this point"
+    assert "layers=cy005001" in tr["adres"] and "info_format=application/json" in tr["adres"]
+    kod = (ROOT / "simulasyon" / "uygulama.js").read_text(encoding="utf-8")
+    assert "yalnız Kıbrıs'ın güney ve batı kıyılarını" in kod and "only the southern and western coasts of Cyprus" in kod
+    assert "CC-BY 4.0" in kod

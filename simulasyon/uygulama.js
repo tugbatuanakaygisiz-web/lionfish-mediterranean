@@ -251,6 +251,41 @@ function uyar(yazi) {
   clearTimeout(uyar.saat); uyar.saat = setTimeout(() => { $("uyari").hidden = true; }, 5000);
 }
 
+/* KIBRIS-ZEMIN-BAS — Kıbrıs'ın deniz tabanı haritası: DFMR (Kıbrıs Balıkçılık ve Deniz Araştırmaları Dairesi), EMODnet Seabed Habitats
+   üzerinden, CY005001, CC-BY 4.0. Yalnız Kıbrıs'ın güney ve batı kıyılarını, 0–250 m'yi kapsar. Tıklanan noktada ne olduğu
+   haritanın sunucusuna sorulur; depoya veri eklenmez. Yalnız gösterim: model ve puan bunu kullanmaz. */
+const KIBRIS = [32.2267, 34.5198, 34.1225, 35.2074]; // batı, güney, doğu, kuzey (haritanın kendi sınırı)
+const kibrista = (la, lo) => lo >= KIBRIS[0] && lo <= KIBRIS[2] && la >= KIBRIS[1] && la <= KIBRIS[3];
+const HABITAT = {
+  1170: D("kayalık resif", "rocky reef"),
+  1120: D("Posidonia çayırı (deniz çayırı)", "Posidonia meadow (seagrass)"),
+  1110: D("Cymodocea çayırı (kumlu dipte deniz çayırı)", "Cymodocea meadow (seagrass on sand)"),
+  8330: D("su altı mağarası", "underwater sea cave"),
+  Na: D("listedeki korunan habitatlardan biri değil", "not one of the listed protected habitats"),
+};
+const kibrisAdres = (la, lo) => { const e = 0.001; // tıklanan noktanın çevresinde 3×3 piksellik küçük bir kare
+  return "https://ows.emodnet-seabedhabitats.eu/geoserver/emodnet_view_maplibrary/wms?service=WMS&version=1.3.0&request=GetFeatureInfo"
+    + `&layers=cy005001&query_layers=cy005001&crs=EPSG:4326&bbox=${la - e},${lo - e},${la + e},${lo + e}&width=3&height=3&i=1&j=1&info_format=application/json&feature_count=1`; };
+function kibrisZeminYaz(cevap) {
+  const p = cevap && cevap.features && cevap.features.length ? cevap.features[0].properties : null;
+  if (!p) return D("bu noktada harita yok", "not mapped at this point");
+  const ad = HABITAT[p.hab_type] || D(`başka bir korunan habitat (kod ${p.hab_type})`, `another protected habitat (code ${p.hab_type})`);
+  const pay = Number(p.comp); // karışık karelerde habitatın kapladığı pay
+  return pay > 0 && pay < 1 ? `${ad}, ${D(`karedeki payı yaklaşık %${Math.round(pay * 100)}`, `about ${Math.round(pay * 100)}% of the cell`)}` : ad;
+}
+/* KIBRIS-ZEMIN-SON */
+async function kibrisZemin(la, lo) {
+  const c = await fetch(kibrisAdres(la, lo));
+  if (!c.ok) throw new Error("Zemin haritası yanıt vermedi: " + c.status);
+  return kibrisZeminYaz(await c.json());
+}
+const KZEMIN = (la, lo) => kibrista(la, lo) ? `<dt>${D("Zemin haritası", "Seabed map")}</dt><dd id="kzemin">${D("bakılıyor…", "checking…")}</dd>` : "";
+const KZEMIN_NOT = (la, lo) => kibrista(la, lo) ? `<p class="soluk">${D("Bu zemin haritası yalnız Kıbrıs'ın güney ve batı kıyılarını kapsıyor.", "This seabed map covers only the southern and western coasts of Cyprus.")} ${D("Kaynak", "Source")}: <a href="https://emodnet.ec.europa.eu/geonetwork/srv/api/records/decd1149-b37e-41b5-a379-b068d9782920" target="_blank" rel="noopener">DFMR, EMODnet Seabed Habitats</a> (CC-BY 4.0).</p>` : "";
+/* Bilgiler yeniden yazılırken sunucudan gelmiş derinlik ve zemin yazıları kaybolmasın. */
+const GELEN = ["derin", "kzemin"];
+const sakla = () => GELEN.map((id) => $(id) && $(id).textContent);
+const geriKoy = (y) => GELEN.forEach((id, i) => { if ($(id) && y[i] !== null && y[i] !== undefined) $(id).textContent = y[i]; });
+
 const zemin = (k) => { const d = [...new Set(k.map((x) => x[5]).filter(Boolean))]; return d.length ? `<dt>${D("Zemin", "Seabed")}</dt><dd>${d.join(", ")}</dd>` : ""; };
 const DERIN = `<dt>${D("Derinlik", "Depth")}</dt><dd id="derin">${D("bakılıyor…", "checking…")}</dd>`;
 const liste = (k, en) => `<ul>${k.slice(0, en).map((x) => `<li><span>${tarihYaz(x[3])}</span><span>${KAYNAK[x[4]]}</span></li>`).join("")}</ul>
@@ -300,8 +335,8 @@ function bolgeEnDegistir(en) {
   simdi = { ...simdi, en }; history.replaceState(simdi, "");
   const k = icinde(bolgeKutusu(simdi)).sort(yeniden);
   $("bolge-en").value = en; $("bolge-km").textContent = en + " km";
-  const derin = $("derin").textContent;
-  $("icerik").innerHTML = bolgeYaz(simdi, k); $("derin").textContent = derin;
+  const gelen = sakla();
+  $("icerik").innerHTML = bolgeYaz(simdi, k); geriKoy(gelen);
   seritYaz(simdi, k); gecisYaz(simdi); cerceveCiz(simdi);
   clearTimeout(bolgeEnDegistir.saat);
   bolgeEnDegistir.saat = setTimeout(() => { if (simdi && simdi.tip === "bolge") { albumAc(k, simdi.la, simdi.lo); if (!suruklenen) yerlestir(simdi, sakin.matches ? 0 : 300); } }, 250);
@@ -322,14 +357,14 @@ function avYaz(b, nerede) {
 function bolgeYaz(d, k) {
   return (k.length ? "" : bolum(`<p>${D("Burada kayıt yok. Bu, balık olmadığı anlamına gelmez; kimse bildirmemiş olabilir.", "No records here. This does not mean there are no fish; nobody may have reported them.")}</p>`))
     + onceYaz(d, k) + puanYaz(d) + avYaz(bolgeKutusu(d), "Bölgede") + kisYaz(d) + (k.length ? yilGrafigi(k) + ayGrafigi(k) : "")
-    + bolum(`<dl>${k.length ? `<dt>${D("Son görülme", "Last seen")}</dt><dd>${tarihYaz(k[0][3])}</dd>` : ""}<dt>${D("Derinlik (ortada)", "Depth (at the centre)")}</dt><dd id="derin">${D("bakılıyor…", "checking…")}</dd>${zemin(k)}</dl>`);
+    + bolum(`<dl>${k.length ? `<dt>${D("Son görülme", "Last seen")}</dt><dd>${tarihYaz(k[0][3])}</dd>` : ""}<dt>${D("Derinlik (ortada)", "Depth (at the centre)")}</dt><dd id="derin">${D("bakılıyor…", "checking…")}</dd>${KZEMIN(d.la, d.lo)}${zemin(k)}</dl>${KZEMIN_NOT(d.la, d.lo)}`);
 }
 function noktaYaz(d, k) {
   const c = icinde(bolgeKutusu(d.bolge)), ilk = Math.min(...c.map((x) => x[2])), buIlk = Math.min(...k.map((x) => x[2]));
   const yer = c.length === k.length ? "" : buIlk === ilk ? D("Bölgede ilk bildirilen yerlerden biri burası.", "This is one of the first places reported in the area.")
     : D(`Bölgedeki ilk kayıttan ${buIlk - ilk} yıl sonra bildirilmiş.`, `Reported ${buIlk - ilk} ${buIlk - ilk === 1 ? "year" : "years"} after the first record in the area.`);
   return bolum(`<h3>${D("Ne zaman görülmüş?", "When was it seen?")}</h3>${liste(k, 6)}${yer ? `<p>${yer}</p>` : ""}`)
-    + bolum(`<h3>${D("Tam yeri", "Exact location")}</h3><dl>${DERIN}${zemin(k)}${kesinlik(k)}</dl>
+    + bolum(`<h3>${D("Tam yeri", "Exact location")}</h3><dl>${DERIN}${KZEMIN(d.la, d.lo)}${zemin(k)}${kesinlik(k)}</dl>${KZEMIN_NOT(d.la, d.lo)}
       <p class="soluk">${D("Derinliği yazılı yayın kayıtlarının yarısı 15 metreden sığ, neredeyse hepsi 50 metreden sığ.", "Of the publication records with a depth, half are shallower than 15 metres and nearly all shallower than 50 metres.")}</p>
       <p><a href="https://www.google.com/maps/search/?api=1&query=${d.la},${d.lo}" target="_blank" rel="noopener">${D("Google Haritalar'da aç", "Open in Google Maps")}</a></p>`)
     + puanYaz(d) + kisYaz(d);
@@ -569,9 +604,9 @@ $("isi").oninput = (e) => { fark = +e.target.value; senaryoYaz(); tazele(); };
 /* Açık yerin bilgileri yeni sıcaklıkla yeniden yazılır; derinlik ve kaydırma yeri korunur. */
 function tazele() {
   if (!simdi) return;
-  const y = $("yan-ic").scrollTop, derin = $("derin") && $("derin").textContent;
+  const y = $("yan-ic").scrollTop, gelen = sakla();
   $("icerik").innerHTML = icerikYaz(simdi, yerKayitlari(simdi));
-  if ($("derin")) $("derin").textContent = derin;
+  geriKoy(gelen);
   if (simdi.tip === "balik") boyBagla();
   $("yan-ic").scrollTop = y;
 }
@@ -784,6 +819,7 @@ function goster(d, uc = true) {
   nisanYaz();
   if (uc) yerlestir(d, sakin.matches ? 0 : 1800);
   if ($("derin")) derinlik(d.la, d.lo).then(derinlikYaz, () => D("alınamadı", "unavailable")).then((y) => { if (no === sira) $("derin").textContent = y; });
+  if ($("kzemin")) kibrisZemin(d.la, d.lo).catch(() => D("alınamadı", "unavailable")).then((y) => { if (no === sira && $("kzemin")) $("kzemin").textContent = y; });
 }
 function ekle(d) { d.kat = (simdi ? simdi.kat : 0) + 1; history.pushState(d, ""); simdi = d; }
 history.replaceState(null, "");

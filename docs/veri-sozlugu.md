@@ -430,6 +430,7 @@ Açıklama ve elle kontrol: `docs/ikinci-tur-testi.md`.
 | 2026-12-26 | #82: yeni dosya `data/ormef_yil_farki.csv` (`scripts/ormef_surum.py`). Yürütücü kararıyla ORMEF yalnız OBIS sürümünden: temiz kayıt 2.530 → 2.077, analize giren 2.516 → 2.065; eski hâl `03_temizle.py --ormef-iki-surum` |
 | 2026-12-29 | #106: yeni dosyalar `data/mpaeu_hucre.csv`, `data/mpaeu_karsilastirma.json` (`scripts/mpaeu.py`; ham mpaeu dosyaları `data/raw/mpaeu/`, depoda yok) |
 | 2026-12-30 | #115: simülasyon haritasının dosyaları (`data/simulasyon_*`, `data/foto_ayiklama.csv`, `data/raw/gbif_foto_dip.csv`; aşağıda). Analiz dosyaları ve sonuçları değişmedi |
+| 2027-01-02 | Simülasyon haritasının bilgi kutusuna Kıbrıs zemin haritası satırı (aşağıda). Depoya dosya eklenmedi; analiz dosyaları ve sonuçları değişmedi |
 
 ### `data/raw/elle_inceleme.csv` alanları
 Yalnız kararı verilmiş kayıtlar yazılır (ilk sürüm: K1, Karar 1, 2026-11-12). Bilinmeyen karar ya da aynı kimliğin iki kez yazılması `03_temizle.py`'yi durdurur.
@@ -479,3 +480,5 @@ Hepsi yalnız `simulasyon/` için; hiçbir analiz sonucu bunlardan hesaplanmaz. 
 | | `dip` | metin ya da boş | GBIF `habitat` alanından: `mağara`, `kayalık`, `kum ya da çamur`, `yapay yapı` |
 | | `foto`, `ceken`, `lisans` | metin | Fotoğrafın adresi, çekeni ve izni; dosyanın kendisi depoda yok. Çeken adı lisansın gereği olarak tutulur |
 | `data/foto_ayiklama.csv` (elle) | `foto`, `neden` | metin | Gözle incelenip işaretlenen fotoğraflar; hangi nedenlerin haritadan çıkarıldığı `scripts/simulasyon.py` → `CIKARILAN` |
+
+**Kıbrıs zemin haritası (depoda dosya yok).** Bilgi kutusu, nokta Kıbrıs haritasının kutusundaysa (34,52–35,21°K, 32,23–34,12°D) EMODnet Seabed Habitats'a o noktayı sorar (`simulasyon/uygulama.js` → `kibrisZemin`). Kullanılan alanlar: `hab_type` (AB Habitat Yönergesi kodu: 1170 kayalık resif, 1120 Posidonia çayırı, 1110 Cymodocea çayırı, 8330 su altı mağarası, `Na` listedeki habitatlardan biri değil; başka kod olursa koduyla yazılır) ve `comp` (habitatın 100 m'lik karedeki payı, 0–1; 1'den küçükse kutuda yüzde olarak yazılır). Yanıt gelmezse "alınamadı", nokta haritada yoksa "bu noktada harita yok" yazar.

@@ -128,6 +128,7 @@ Analizde kullanılmaz.
 |---|---|---|---|
 | Uydu görüntüsü | EOX Sentinel-2 cloudless (2024) | CC BY-NC-SA 4.0 (https://cloudless.eox.at/license-non-commercial, erişim 2026-12-31); künyesi haritada | İnternetten yüklenir, depoda yok |
 | Deniz tabanı ve derinlik | EMODnet Bathymetry | Künyesi haritada | İnternetten yüklenir, depoda yok |
+| Kıbrıs zemin haritası (bilgi kutusundaki "Zemin haritası" satırı) | DFMR (Kıbrıs Balıkçılık ve Deniz Araştırmaları Dairesi), EMODnet Seabed Habitats üzerinden: "Habitat map of the coastal waters of Cyprus in the Eastern Mediterranean Sea" (CY005001), https://emodnet.ec.europa.eu/geonetwork/srv/api/records/decd1149-b37e-41b5-a379-b068d9782920 | CC-BY 4.0 (kayıt sayfası, erişim 2027-01-02); künyesi kutuda | Yalnız Kıbrıs'ın güney ve batı kıyıları, 0–250 m, 100 m'lik kareler. Tıklanan nokta haritanın sunucusuna sorulur, depoda yok. Model ve puan kullanmaz |
 | Kayıt fotoğrafları | GBIF (çoğu iNaturalist) | Fotoğraf başına CC ya da kamu malı; çeken ve izin fotoğrafın altında yazar | Yalnız adresleri `data/raw/gbif_foto_dip.csv`'de |
 | Temsili balıklar ve deniz dibi | GBIF/iNaturalist | CC BY 4.0; künyeler `simulasyon/canli.js` | "TEMSİLİ" diye işaretli. Balık fotoğraflarında yüzgeçler hafifçe hareketlendirildi; künyede yazar |
 | Haritaya konan balıklar (`simulasyon/balik0–4.png`, `imlec0–4.png`) | Yukarıdaki beş balık fotoğrafı | CC BY 4.0 | Arka planı çıkarıldı; künyede yazar |
