@@ -71,7 +71,9 @@ const harita = new maplibregl.Map({
   maxBounds: [[2, 2], [56, 56]], // geniş: alt ekran açıkken harita yukarı kayabilsin
   bounds: SINIR, fitBoundsOptions: { padding: SINIR_BOSLUK },
   minZoom: 3, maxZoom: 14, dragRotate: false, pitchWithRotate: false,
-  locale: { "NavigationControl.ZoomIn": D("Yakınlaş", "Zoom in"), "NavigationControl.ZoomOut": D("Uzaklaş", "Zoom out") },
+  locale: { "NavigationControl.ZoomIn": D("Yakınlaş", "Zoom in"), "NavigationControl.ZoomOut": D("Uzaklaş", "Zoom out"),
+    "Map.Title": D("Doğu Akdeniz haritası. Oklarla kaydırın, + ve − ile yaklaşın, Enter ile ortadaki yeri açın.",
+      "Map of the Eastern Mediterranean. Use the arrow keys to move, + and − to zoom, and Enter to open the place in the centre.") },
   style: {
     version: 8,
     sources: {
@@ -124,6 +126,7 @@ const etiketler = SEHIR.map(([ad, la, lo, buyuk]) => {
   const el = document.createElement("div");
   el.className = "sehir";
   const yazi = document.createElement("span"); yazi.textContent = ad; el.append(yazi);
+  el.setAttribute("aria-hidden", "true"); // yalnız görsel ad: ekran okuyucu "Map marker" düğmesi duymasın
   new maplibregl.Marker({ element: el, anchor: "left", offset: [-3, 0] }).setLngLat([lo, la]).addTo(harita);
   return { el, yazi, buyuk, lo, la, en: 0 };
 });
@@ -639,7 +642,7 @@ const sakin = matchMedia("(prefers-reduced-motion:reduce)");
 
 /* Haritadaki balık: sürüklenince ya da başka yere tıklanınca yeni yerin puanı gösterilir. */
 const balikEl = document.createElement("div");
-balikEl.className = "balik";
+balikEl.className = "balik"; balikEl.setAttribute("aria-hidden", "true"); // klavyede balık Enter ile taşınır
 balikEl.innerHTML = `<img class='secili-balik' alt='${D("Haritaya koyduğunuz aslan balığı", "The lionfish you placed on the map")}' draggable='false'>`;
 const balik = new maplibregl.Marker({ element: balikEl, draggable: true });
 /* Balığın boyu çerçeveye göre değişir, hep içinde kalır; dar ekranda ekranın yarısını pek geçmez. */
@@ -651,7 +654,7 @@ function balikBoyu() {
 harita.on("move", balikBoyu);
 /* Çerçevenin sağ alt köşesi: çekilince çerçeve (ve balık) büyür, puan yeniden hesaplanır. */
 const tutamacEl = document.createElement("div");
-tutamacEl.className = "tutamac"; tutamacEl.title = D("Çerçeveyi büyütmek için çekin", "Drag to enlarge the frame");
+tutamacEl.className = "tutamac"; tutamacEl.setAttribute("aria-hidden", "true"); // klavyede çerçeve çubuğu var tutamacEl.title = D("Çerçeveyi büyütmek için çekin", "Drag to enlarge the frame");
 const tutamac = new maplibregl.Marker({ element: tutamacEl, draggable: true });
 function cerceveCiz(d) {
   const var_ = d.tip === "balik" && balikHucresi(d);
@@ -710,10 +713,21 @@ function koymaAyarla(acik) {
   koyma = acik;
   document.body.classList.toggle("koyma", acik);
   $("koy").querySelector("span").textContent = acik ? D("Vazgeç", "Cancel") : D("Balık koy", "Place a fish");
+  nisanYaz();
   if (acik) $("ozet").textContent = D("Balık nereye bırakılsın? Denizde bir yere tıklayın.", "Where should the fish go? Click somewhere in the sea."); else if (!simdi) $("ozet").textContent = OZET;
 }
-$("koy").onclick = () => {
-  if (simdi && simdi.tip !== "balik") balikKoy(simdi.la, simdi.lo, !balikHucresi(simdi)); else koymaAyarla(!koyma);
+$("koy").onclick = async (e) => {
+  const klavye = e.detail === 0; // düğme gizlenecek: klavyede odak haritaya geçer
+  if (simdi && simdi.tip !== "balik") {
+    if (klavye) harita.getCanvas().focus();
+    if (await balikKoy(simdi.la, simdi.lo, !balikHucresi(simdi)) && klavye) duyur(durum());
+    return;
+  }
+  koymaAyarla(!koyma);
+  if (koyma && klavye) { // klavyeyle basıldı: yer seçmek için haritaya geçilir
+    harita.getCanvas().focus();
+    duyur(D("Balık nereye bırakılsın? Haritayı oklarla kaydırıp Enter'a basın.", "Where should the fish go? Move the map with the arrow keys and press Enter."));
+  }
 };
 async function karaMi(la, lo) {
   try { const { m } = await derinlik(la, lo); return m === null || m >= 0; } catch { return false; /* servis yanıt vermedi: yine de göster */ }
@@ -723,11 +737,12 @@ async function balikKoy(la, lo, bak = true) { // bak: tıklanan yer kara mı diy
   if (no !== sira) return; // bu arada başka yere tıklandı
   if (kara) {
     if (simdi && simdi.tip === "balik") goster(simdi, false); // balık eski yerine döner
-    uyar(D("Burası kara. Balığı denize bırakın.", "This is land. Place the fish in the sea.")); return;
+    uyar(D("Burası kara. Balığı denize bırakın.", "This is land. Place the fish in the sea.")); return false;
   }
   const h = yakinHucre(la, lo, 20), d = { tip: "balik", la: h ? h[0] : la, lo: h ? h[1] : lo }; // balık karenin ortasına oturur
   if (simdi && simdi.tip === "balik") { d.kat = simdi.kat; d.kare = simdi.kare; history.replaceState(d, ""); simdi = d; } else ekle(d);
   goster(d);
+  return true;
 }
 balik.on("dragend", () => { const { lat, lng } = balik.getLngLat(); balikKoy(lat, lng); });
 
@@ -750,6 +765,7 @@ function goster(d, uc = true) {
   if (!d) {
     canli.dur(); tutamac.remove(); seritYaz(null); yukAyarla(yuk);
     harita.getSource("secili").setData(BOS);
+    nisanYaz();
     if (uc) yerlestir(null, sakin.matches ? 0 : 1500);
     return;
   }
@@ -765,24 +781,29 @@ function goster(d, uc = true) {
   yukAyarla(yuk);
   if (d.tip === "balik") { canli.dur(); $("foto").hidden = true; boyBagla(); } else { $("foto").hidden = false; albumAc(k, d.la, d.lo); }
   $("yan-ic").scrollTop = 0;
+  nisanYaz();
   if (uc) yerlestir(d, sakin.matches ? 0 : 1800);
   if ($("derin")) derinlik(d.la, d.lo).then(derinlikYaz, () => D("alınamadı", "unavailable")).then((y) => { if (no === sira) $("derin").textContent = y; });
 }
 function ekle(d) { d.kat = (simdi ? simdi.kat : 0) + 1; history.pushState(d, ""); simdi = d; }
 history.replaceState(null, "");
-addEventListener("popstate", (e) => goster(e.state));
+addEventListener("popstate", (e) => { goster(e.state); if (haritadaMi()) duyur(durum()); });
 const hepsineDon = () => { if (simdi) history.go(-simdi.kat); };
 $("geri").onclick = () => history.back();
 $("tumu").onclick = hepsineDon;
 addEventListener("keydown", (e) => { if (e.key !== "Escape") return;
   if (!$("secim").hidden) { secimKapat(); return; }
-  if (koyma) koymaAyarla(false); else if (yanEn) yanBirak(0); else if (simdi) history.back(); });
+  if (koyma) koymaAyarla(false); else if (yanEn) { const h = haritadaMi(); yanBirak(0); if (h) harita.getCanvas().focus(); } else if (simdi) history.back(); });
 harita.on("resize", () => {
   yukAyarla(yuk); yanAyarla(yanEn && !telefon() ? Math.min(yanEn, yanSon || yanEn) : yanEn); if (simdi) yerlestir(simdi, 0); });
 
-harita.on("click", async (e) => {
-  if (koyma || (simdi && simdi.tip === "balik")) { balikKoy(e.lngLat.lat, e.lngLat.lng); return; }
-  const p = e.point, f = harita.queryRenderedFeatures([[p.x - 4, p.y - 4], [p.x + 4, p.y + 4]], { layers: ["kayit"] })[0];
+/* Fareyle tıklama ve klavyede Enter aynı işi yapar. p: ekrandaki yer; yaricap: nokta ne kadar yakından yakalansın.
+   Sonuç: true = yeni görünüm açıldı, false = kara, undefined = bir şey olmadı. */
+async function yerSec(p, lngLat, yaricap) {
+  if (koyma || (simdi && simdi.tip === "balik")) return balikKoy(lngLat.lat, lngLat.lng);
+  const bulunan = harita.queryRenderedFeatures([[p.x - yaricap, p.y - yaricap], [p.x + yaricap, p.y + yaricap]], { layers: ["kayit"] });
+  const uzak = (g) => { const q = harita.project(g.geometry.coordinates); return Math.hypot(q.x - p.x, q.y - p.y); };
+  const f = yaricap > 4 ? bulunan.sort((a, b) => uzak(a) - uzak(b))[0] : bulunan[0]; // klavyede ortaya en yakın nokta
   if (f) {
     const [la, lo] = f.properties.a.split(",").map(Number);
     if (simdi && simdi.tip === "nokta") return;
@@ -792,21 +813,46 @@ harita.on("click", async (e) => {
       d.bolge = icte ? { la: simdi.la, lo: simdi.lo, en: simdi.en } : { la, lo, en: simdi.en };
     }
     ekle(d); goster(d);
-    return;
+    return true;
   }
-  const { lat: la, lng: lo } = e.lngLat, no = ++sira;
+  const { lat: la, lng: lo } = lngLat, no = ++sira;
   const kara = await karaMi(la, lo);
   if (no !== sira) return; // bu arada başka yere tıklandı
-  if (kara) { uyar(D("Burası kara. Denizde bir yere ya da turuncu bir noktaya tıklayın.", "This is land. Click somewhere in the sea or on an orange dot.")); return; }
+  if (kara) { uyar(D("Burası kara. Denizde bir yere ya da turuncu bir noktaya tıklayın.", "This is land. Click somewhere in the sea or on an orange dot.")); return false; }
   const d = { tip: "bolge", la, lo };
   ekle(d); goster(d);
+  return true;
+}
+harita.on("click", (e) => { yerSec(e.point, e.lngLat, 4); });
+
+/* Klavye: harita seçiliyken ortada bir nişangâh görünür (yalnız klavyeyle gelinince, stil.css). Oklar ve +/− haritanın
+   kendi tuşları; Enter nişangâhın altındaki yeri fareyle tıklanmış gibi açar. Odak haritada kalır, sonuç sesli okunur. */
+const haritadaMi = () => document.activeElement === harita.getCanvas();
+const durum = () => {
+  if (!simdi || simdi.tip !== "balik") return `${$("ad").textContent}. ${$("ozet").textContent}`;
+  const puan = $("icerik").querySelector(".puan b"), ilk = $("icerik").querySelector("p");
+  return `${$("ad").textContent}. ${puan ? `${D("Balığın puanı", "The fish's score")}: ${puan.textContent} / 100` : ilk ? ilk.textContent : ""}. `
+    + D("Taşımak için haritayı kaydırıp Enter'a basın.", "To move it, move the map and press Enter.");
+};
+function duyur(yazi) { // aynı cümle art arda gelse de yeniden okunsun
+  $("duyuru").textContent = ""; setTimeout(() => { $("duyuru").textContent = yazi; }, 50);
+}
+function nisanYaz() {
+  $("nisan-yazi").textContent = koyma || (simdi && simdi.tip === "balik") ? D("Enter: balığı buraya bırak", "Enter: place the fish here")
+    : D("Enter: burayı aç", "Enter: open this place");
+}
+harita.getCanvas().addEventListener("keydown", async (e) => {
+  if (e.key !== "Enter" || e.repeat || e.altKey || e.ctrlKey || e.metaKey) return;
+  e.preventDefault();
+  const c = harita.getContainer(), p = { x: (c.clientWidth - yanYer()) / 2, y: (c.clientHeight - $("serit").offsetHeight - yuk) / 2 };
+  if (await yerSec(p, harita.unproject([p.x, p.y]), 20)) duyur(durum());
 });
 harita.on("mousemove", "kayit", () => { harita.getCanvas().style.cursor = "pointer"; });
 harita.on("mouseleave", "kayit", () => { harita.getCanvas().style.cursor = ""; });
 
 const yillar = VERI.kayit.map((x) => x[2]);
 const OZET = D(`${Math.min(...yillar)}–${Math.max(...yillar)} arasında ${say(VERI.kayit.length)} kayıt. Bir yeri büyütmek için bir noktaya ya da denize tıklayın.`, `${say(VERI.kayit.length)} records, ${Math.min(...yillar)}–${Math.max(...yillar)}. Click a dot or the sea to zoom in on a place.`);
-seritYaz(null); yukAyarla(0);
+seritYaz(null); yukAyarla(0); nisanYaz();
 let sonBalik = null;
 try { sonBalik = localStorage.getItem("balik"); } catch { /* gizli pencere */ }
 balikSec(sonBalik === null ? 1 : +sonBalik);

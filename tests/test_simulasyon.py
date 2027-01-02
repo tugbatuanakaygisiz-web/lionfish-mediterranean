@@ -165,3 +165,15 @@ def test_av_turleri(js):
     assert all(kaynak and kanit for _, _, kaynak, kanit in v["av"])  # kaynağı olmayan tür listeye giremez
     assert all(len(x[12]) == len(v["av"]) for x in v["hucre"])
     assert all(sum(x[12][i] for x in v["hucre"]) <= toplam[i] for i in range(len(toplam)))
+
+
+def test_klavyeyle_yer_secme():
+    """Harita klavyeyle de kullanılır: Enter ortadaki yeri açar, nişangâh ve sesli duyuru var, şehir adları düğme sanılmaz."""
+    js = (ROOT / "simulasyon" / "uygulama.js").read_text(encoding="utf-8")
+    html = (ROOT / "simulasyon" / "index.html").read_text(encoding="utf-8")
+    css = (ROOT / "simulasyon" / "stil.css").read_text(encoding="utf-8")
+    assert 'harita.on("click", (e) => { yerSec(e.point, e.lngLat, 4); });' in js  # fare eskisi gibi
+    assert 'e.key !== "Enter"' in js and '"Map.Title": D(' in js
+    assert 'el.setAttribute("aria-hidden", "true")' in js
+    assert 'id="nisan"' in html and 'id="duyuru" class="gizli" aria-live="polite"' in html
+    assert "body:has(.maplibregl-canvas:focus-visible) #nisan{display:block}" in css
