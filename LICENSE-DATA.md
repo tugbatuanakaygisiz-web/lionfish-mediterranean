@@ -15,5 +15,6 @@ Neden: GBIF indirmesindeki kayıtların bir kısmı CC BY-NC 4.0 lisanslıdır; 
 - **NOAA CoralTemp:** NOAA Coral Reef Watch (2018, sürekli güncelleniyor). NOAA Coral Reef Watch Version 3.1 Monthly Global 5km Satellite Coral Bleaching Heat Stress Monitoring Product Suite (CoralTemp aylık SST, `CRW_sst_v3_1_monthly`). NOAA PIFSC OceanWatch ERDDAP. Erişim: 2026-12-25.
   (Biçim `docs/veri-kaynaklari.md`'den aynen alındı; son kullanımdan önce NOAA'nın kendi atıf sayfasından kontrol edilmeli.)
 - **Türkçe literatür kayıtları** (`data/raw/literatur_kayitlari.csv`): Kayıtlardaki olgular (yer, tarih, derinlik) kaynak yayınlara aittir; her satır kendi yayınına atıflıdır (`liste_no`, `kaynak_kunye`, `yayindaki_yer`; liste: `docs/literatur-listesi.md`). Bu dosyada yalnız olgular derlenmiştir, yayınların metni ya da PDF'leri yoktur; yayınların telif hakkı yazarlarına/dergilerine aittir.
+- **Kıbrıs zemin haritası** (yalnız simülasyon haritasının bilgi kutusunda gösterilir; depoda kopyası yok, analizde kullanılmaz): Department of Fisheries and Marine Research (DFMR), Cyprus. Habitat map of the coastal waters of Cyprus in the Eastern Mediterranean Sea (CY005001). EMODnet Seabed Habitats. CC-BY 4.0. https://emodnet.ec.europa.eu/geonetwork/srv/api/records/decd1149-b37e-41b5-a379-b068d9782920. Erişim: 2027-01-02.
 
 Ayrıntı: [`docs/veri-kaynaklari.md`](docs/veri-kaynaklari.md).
